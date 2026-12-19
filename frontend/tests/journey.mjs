@@ -1,9 +1,12 @@
-import { chromium } from 'playwright'
+import { launch } from './browser.mjs'
 import { strict as assert } from 'node:assert'
+import { mkdirSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { extname, resolve, sep } from 'node:path'
-const root = resolve(process.argv[2] || 'dist')
+const root = resolve(process.argv[2] || resolve(import.meta.dirname, '..', 'dist'))
+const screenshot = resolve(import.meta.dirname, '../../.local/inicio.png')
+mkdirSync(resolve(import.meta.dirname, '../../.local'), { recursive: true })
 const types = {
   '.png': 'image/png',
   '.js': 'text/javascript',
@@ -27,7 +30,7 @@ const server = createServer(async (req, res) => {
 await readFile(resolve(root, 'index.html'))
 await new Promise((r) => server.listen(0, '127.0.0.1', r))
 const url = 'http://127.0.0.1:' + server.address().port + '/'
-const browser = await chromium.launch({ channel: 'msedge' })
+const browser = await launch()
 try {
   const ctx = await browser.newContext({ viewport: { width: 414, height: 896 } })
   ctx.setDefaultTimeout(6000)
@@ -38,7 +41,7 @@ try {
   page.on('pageerror', (err) => console.error(err.message))
   await page.goto(url)
   await see('Bienvenido a OpenCoach')
-  await page.screenshot({ path: '../.local/inicio.png' })
+  await page.screenshot({ path: screenshot })
   await click('Entreno por mi cuenta')
   await click('Probar con un ejemplo')
   await page

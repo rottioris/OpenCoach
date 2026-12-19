@@ -49,6 +49,24 @@ Abre http://127.0.0.1:47835/ en el navegador. Mantén abierta la ventana del ini
 
 No necesitas Node, Codex, OpenCode, un proveedor ni libros para entrenar.
 
+## Empezar en Linux
+
+Consulta la guía detallada en [README_LINUX.md](README_LINUX.md): requisitos por distribución, instalación, PDF/OCR, rutas de datos, pruebas y solución de problemas.
+
+Con Python 3.11 o superior y la web compilada, ejecuta desde la raíz:
+
+```bash
+./OpenCoach.sh
+```
+
+También funciona `python3 -B tools/launcher.py`. Las herramientas de escritorio tienen lanzadores equivalentes: `./Biblioteca.sh`, `./Ciencia.sh` y `./Modelo.sh`. La biblioteca puede leer DOCX y PPTX en Linux sin dependencias externas. Para PDF y OCR en Linux x64, con Python 3.12 y Tk instalados, prepara las dependencias una sola vez:
+
+```bash
+python3.12 -B tools/library_setup.py
+```
+
+El instalador usa `tools/library-requirements-linux.txt`, comprueba los hashes de las ruedas y los modelos de idioma, y guarda el intérprete para los procesos hijos. La voz y el modelo local descargable siguen requiriendo motores verificados para Linux; sin ellos se pueden usar Ollama o un proveedor compatible y la aplicación web sigue funcionando.
+
 Elige **entrenamiento personal**, **profesional** o **paciente**. La opción de ejemplo es pública en ese navegador. Para otros perfiles crea un alias y frase locales. Sin recuperación de frase: si la pierdes, no se puede recuperar el perfil.
 
 ---
@@ -71,6 +89,8 @@ npm.cmd --prefix frontend test
 npm.cmd --prefix frontend run build
 py -3 -B tools/entrega.py
 ```
+
+En Linux usa `python3` y `npm` en lugar de `py -3` y `npm.cmd`.
 
 Los perfiles de desarrollo y el kit se incluyen solo como fuentes. Para desarrollo consulta `docs/PRODUCTO.md`, `docs/COACH.md`, `docs/PRUEBAS.md`, `CONTRIBUTING.md` y `ESTADO.md`.
 

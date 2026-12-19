@@ -10,39 +10,48 @@ import time
 
 if __package__:
     from . import library as lib
+    from . import platform_support as platform
 else:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import library as lib
+    import platform_support as platform
 
-BASE = Path(os.environ.get('LOCALAPPDATA',''))/'OpenCoach'/'Personal'
+BASE = platform.data_dir('OpenCoach','Personal')
 DATA = BASE/'Indice'
-NO_WINDOW = getattr(subprocess,'CREATE_NO_WINDOW',0)
+NO_WINDOW = platform.CREATE_NO_WINDOW
 IGNORE = set('que qué quién cuál cuáles los las este esta tengo esa ese unos una para del por con sin '
              'sobre quiero saber dice dicen dónde cómo cuál puedo mejor según busca buscar explica '
              'hay biblioteca libros dime información puedes explica me en de el la al un y es se a'.split())
 
 
 def validate():
-    if os.name!='nt' or not BASE.is_absolute() or not lib.physical(BASE):
+    if not BASE.is_absolute() or not lib.physical(BASE):
         raise ValueError()
-    ps = Path(os.environ['SystemRoot'])/'System32/WindowsPowerShell/v1.0/powershell.exe'
-    script = r"""
-    $ErrorActionPreference='Stop'
-    $id=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-    $root=Join-Path $env:LOCALAPPDATA 'OpenCoach\Personal'
-    foreach ($name in @('.', 'origen.json', 'Indice','Indice\biblioteca.sqlite','App')) {
-        $path=Join-Path $root $name
-        if (-not (Test-Path -LiteralPath $path)) {continue}
-        $acl=Get-Acl -LiteralPath $path
-        if ($name -eq '.' -and -not $acl.AreAccessRulesProtected) {exit 2}
-        foreach ($rule in $acl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])) {
-            if ($rule.IdentityReference.Value -notin @($id,'S-1-5-18','S-1-5-32-544')) {exit 3}
+    if os.name=='nt':
+        ps = Path(os.environ['SystemRoot'])/'System32/WindowsPowerShell/v1.0/powershell.exe'
+        script = r"""
+        $ErrorActionPreference='Stop'
+        $id=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+        $root=Join-Path $env:LOCALAPPDATA 'OpenCoach\Personal'
+        foreach ($name in @('.', 'origen.json', 'Indice','Indice\biblioteca.sqlite','App')) {
+            $path=Join-Path $root $name
+            if (-not (Test-Path -LiteralPath $path)) {continue}
+            $acl=Get-Acl -LiteralPath $path
+            if ($name -eq '.' -and -not $acl.AreAccessRulesProtected) {exit 2}
+            foreach ($rule in $acl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])) {
+                if ($rule.IdentityReference.Value -notin @($id,'S-1-5-18','S-1-5-32-544')) {exit 3}
+            }
         }
-    }
-    """
-    environment=dict(os.environ,PSMODULEPATH=str(ps.parent/'Modules'))
-    subprocess.run([ps,'-NoProfile','-NonInteractive','-Command',script],check=True,
-                   stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=NO_WINDOW,timeout=15,env=environment)
+        """
+        environment=dict(os.environ,PSMODULEPATH=str(ps.parent/'Modules'))
+        subprocess.run([ps,'-NoProfile','-NonInteractive','-Command',script],check=True,
+                       stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=NO_WINDOW,timeout=15,env=environment)
+    else:
+        if not BASE.exists():
+            raise ValueError()
+        info = BASE.stat()
+        if info.st_uid != os.getuid() or info.st_mode & 0o077:
+            raise ValueError()
     for p in (BASE/'origen.json',DATA,DATA/'biblioteca.sqlite'):
         if p.exists() and lib.link(p):
             raise ValueError()
@@ -108,7 +117,7 @@ def rank(data,question,hits):
     else:
         import local_model as llm
     model=llm.installed(*llm.FILES[1],False)
-    program=llm.ROOT/'llama-completion.exe'
+    program=llm.program('llama-completion')
     with zipfile.ZipFile(llm.installed(*llm.FILES[0],False)) as z:
         for name in z.namelist():
             if name.endswith(('.dll',program.name)):
@@ -122,7 +131,7 @@ def rank(data,question,hits):
                                '--no-escape','--color','off','--grammar',f'root ::= [1-{min(len(hits),3)}]','-n','1','-f',f.name],
                               stdin=subprocess.DEVNULL,stderr=subprocess.DEVNULL,stdout=subprocess.PIPE,
                               creationflags=NO_WINDOW,cwd=llm.ROOT,timeout=60,check=True,
-                              env={'SystemRoot':os.environ['SystemRoot'],'TEMP':str(data),'TMP':str(data)})
+                              env=platform.worker_env({'TEMP':str(data),'TMP':str(data),'TMPDIR':str(data)}))
     return int(result.stdout.strip())
 
 
@@ -164,15 +173,8 @@ def answer(data,question,hits):
 
 @contextlib.contextmanager
 def writer(data):
-    import msvcrt
-    with (data/'lote.lock').open('a+b') as lock:
-        lock.seek(0)
-        msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
-        try:
-            yield
-        finally:
-            lock.seek(0)
-            msvcrt.locking(lock.fileno(),msvcrt.LK_UNLCK,1)
+    with platform.exclusive_lock(data/'lote.lock'):
+        yield
 
 
 def running(data):

@@ -1,8 +1,8 @@
-import { chromium } from 'playwright'
+import { launch } from './browser.mjs'
 import { strict as assert } from 'node:assert'
 import { readFile } from 'node:fs/promises'
 import { spawnSync } from 'node:child_process'
-const browser = await chromium.launch({ channel: 'msedge' })
+const browser = await launch()
 try {
   const ctx = await browser.newContext()
   const p = await ctx.newPage()
@@ -27,6 +27,13 @@ try {
   await ctx.setOffline(false)
   await prepare()
   await p.getByText('Listo sin conexión').waitFor()
+  const encoders = spawnSync('ffmpeg', ['-hide_banner', '-encoders'], { encoding: 'utf8', windowsHide: true }).stdout || ''
+  const video = encoders.includes('libx264')
+    ? ['-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '10']
+    : encoders.includes('libopenh264')
+      ? ['-c:v', 'libopenh264', '-b:v', '20M']
+      : null
+  assert.ok(video, 'FFmpeg no tiene un codificador H.264 disponible')
   const clip = spawnSync(
     'ffmpeg',
     [
@@ -35,15 +42,10 @@ try {
       '-f',
       'lavfi',
       '-i',
-      'testsrc2=size=640x480:rate=25',
+      encoders.includes('libx264') ? 'testsrc2=size=640x480:rate=25' : 'testsrc2=size=800x600:rate=25',
       '-t',
       '5',
-      '-c:v',
-      'libx264',
-      '-preset',
-      'ultrafast',
-      '-crf',
-      '10',
+      ...video,
       '-movflags',
       'frag_keyframe+empty_moov',
       '-f',
@@ -52,7 +54,7 @@ try {
     ],
     { maxBuffer: 16000000, windowsHide: true },
   )
-  assert.equal(clip.status, 0)
+  assert.equal(clip.status, 0, clip.stderr?.toString())
   assert.ok(clip.stdout.length > 2097152)
   await p.evaluate(async (encoded) => {
     const bytes = Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0))

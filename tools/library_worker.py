@@ -13,7 +13,15 @@ os.environ['OMP_THREAD_LIMIT'] = '1'
 
 
 def limit_memory(mib=640):
-    """JOB_OBJECT_LIMIT_PROCESS_MEMORY, solo Windows x64."""
+    """Límite de memoria del proceso hijo: Job Object en Windows, RLIMIT_AS en POSIX."""
+    if os.name != 'nt':
+        import resource
+        limit = mib * 1024**2
+        _, hard = resource.getrlimit(resource.RLIMIT_AS)
+        if hard != resource.RLIM_INFINITY:
+            limit = min(limit, hard)
+        resource.setrlimit(resource.RLIMIT_AS, (limit, hard))
+        return
     from ctypes import wintypes as win
 
     class Basic(c.Structure):

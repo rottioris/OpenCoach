@@ -1,8 +1,8 @@
-import { chromium } from 'playwright'
+import { launch } from './browser.mjs'
 import { strict as assert } from 'node:assert'
 import { randomUUID } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
-const browser = await chromium.launch({ channel: 'msedge' })
+const browser = await launch()
 const url = process.argv[2] || 'http://127.0.0.1:47835/'
 const pass = randomUUID()
 async function profile(width, role, alias) {

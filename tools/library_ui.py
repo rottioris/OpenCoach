@@ -8,8 +8,10 @@ from tkinter import ttk, filedialog, messagebox
 
 if __package__:
     from .library import Library, check_roots, available
+    from . import platform_support as platform
 else:
     from library import Library, check_roots, available
+    import platform_support as platform
 
 
 def summary(info):
@@ -252,5 +254,5 @@ class Window:
 
 def run():
     root=tk.Tk()
-    Window(root,Path(os.environ['LOCALAPPDATA'])/'OpenCoach'/'Indice')
+    Window(root,platform.data_dir('OpenCoach','Indice'))
     root.mainloop()

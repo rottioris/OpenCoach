@@ -19,12 +19,20 @@ Instalación limpia de Windows con Python, fuentes sin openGym-src y build idén
 - Memoria MCP persistente probada en procesos separados y dos clientes Codex efímeros. OpenCode 2.2.5 lee la configuración pero no anuncia el servidor. El iniciador de mantenimiento OpenCode-FreeLLMAPI.cmd usa perfil privado aislado. Prueba del proveedor con modelo sintético correcta. No guardar la clave en el proyecto.
 - py -3 -B tools/entrega.py devuelve 1 con 18 de 31 verificados. Los trece motivos están en ACEPTACION.json. Consultar SHA256SUMS.txt de entregas para identificar los paquetes actuales.
 
+## Portabilidad Windows/Linux · 19 de diciembre de 2026
+
+- Se añadió `tools/platform_support.py` para centralizar carpeta de datos, bloqueo exclusivo, entorno de procesos hijos e intérprete del lector. `library_personal` usa `fcntl` en Linux y conserva `msvcrt` en Windows; `library_worker` usa `RLIMIT_AS` en POSIX y conserva el Job Object en Windows; `library`, `library_personal`, `library_ui` y `science` usan rutas de datos portables.
+- Se añadieron lanzadores `OpenCoach.sh`, `Biblioteca.sh`, `Ciencia.sh` y `Modelo.sh`. `library_setup.py` guarda el intérprete usado y exige un manifiesto de dependencias verificado por plataforma; los motores opcionales descargables mantienen sus hashes de Windows y rechazan Linux hasta disponer de manifiestos verificados.
+- En Linux se ejecutó `npm --prefix frontend ci`, `npm --prefix frontend run build` y `npm --prefix frontend test` (20/20). Los seis recorridos Playwright (`flows`, `weekly`, `journey`, `resilience`, `offline` y `coach`) pasaron usando Chromium del sistema; `journey` funciona desde raíz o desde `frontend`.
+- Se añadió `tools/library-requirements-linux.txt` con hashes verificados de PyPI para Linux x64/Python 3.12. Con `tools/library_setup.py`, PDFium, Pillow, TesserOCR y los modelos de idioma quedaron instalados en `.local/library`; `python3 -B -m unittest discover -s tests -v` pasó 49 pruebas con 1 omitida (voz) y `tools/library_benchmark.py` se ejecutó con OCR real. Siguen pendientes los motores opcionales de voz y modelo local para Linux; Ollama o un proveedor compatible cubren la IA en Linux.
+- Se añadió `README_LINUX.md` con compatibilidad por distribución, requisitos, instalación de la web y PDF/OCR, lanzadores, rutas de datos, pruebas y problemas frecuentes. `README.md` enlaza la guía desde la sección de Linux. La matriz de distros aún no se ejecutó; solo Fedora 45 x86_64 está verificada.
+
 ## Próximas tareas
 1. Repetir control de entrega. Si hay dispositivos y origen HTTPS autorizados, ensayar A03, A04 y A07. No publicar, firmar ni instalar en dispositivos sin autorización. Si faltan, pasar al punto 2.
 2. Completar revisión de dependencias, restricciones, privacidad y migraciones. Avanzar A13, A15, A16 y A17 con cámara real y lectores disponibles. Reproducir el fallo de descubrimiento de MCP en OpenCode sin alterar preferencias globales.
 3. Con autorización y credencial renovada introducida localmente, validar FreeLLMAPI, costes y modelo de herramientas. Coordinar firma del titular, revisión clínica, comprensión humana y cierre A18. Codex mantiene el desarrollo hasta aceptación.
 
 Siguiente comando exacto desde raíz
-```powershell
-py -3 -B tools/entrega.py
+```bash
+python3 -B -m unittest discover -s tests -v
 ```

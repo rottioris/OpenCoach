@@ -6,9 +6,10 @@ ROOT=Path(__file__).resolve().parents[1]
 TARGET=ROOT/'entregas'
 DIRS={'docs','frontend','tools','tests','fuentes','.agents','.opencode','.codex'}
 FILES={'.gitignore','.gitattributes','LICENSE','INICIO.txt','opencode.example.json','ACEPTACION.json',
-       'OpenCode-FreeLLMAPI.cmd','Biblioteca.cmd','Ciencia.cmd','Modelo.cmd','OpenCoach.cmd','THIRD_PARTY_NOTICES'}
+       'OpenCode-FreeLLMAPI.cmd','Biblioteca.cmd','Ciencia.cmd','Modelo.cmd','OpenCoach.cmd','THIRD_PARTY_NOTICES',
+       'OpenCoach.sh','Biblioteca.sh','Ciencia.sh','Modelo.sh'}
 EXT={'.md','.js','.jsx','.mjs','.py','.json','.xml','.css','.html','.webmanifest','.svg','.java',
-     '.properties','.gradle','.bat','.tsv','.toml'}
+     '.properties','.gradle','.bat','.sh','.tsv','.toml'}
 def approved(name):
     p=PurePosixPath(name)
     if not p.parts or p.is_absolute() or '..' in p.parts or '\\' in name or ':' in name:return False
@@ -16,7 +17,8 @@ def approved(name):
     if p.name.startswith('.env') or p.name.lower() in {'origen.json','estado.json','config.toml','opencode.json','local.properties'}:return False
     if len(p.parts)==1:return name in FILES or p.suffix=='.md'
     return p.parts[0] in DIRS and (p.suffix in EXT or p.name=='LICENSE' or name in {
-        'frontend/public/icon192.png','frontend/public/icon512.png','docs/INVESTIGAR_GITHUB.txt','tools/library-requirements.txt'})
+        'frontend/public/icon192.png','frontend/public/icon512.png','docs/INVESTIGAR_GITHUB.txt',
+        'tools/library-requirements.txt','tools/library-requirements-linux.txt'})
 def bundle(files):
     output=io.BytesIO()
     with zipfile.ZipFile(output,'w',compression=zipfile.ZIP_DEFLATED) as archive:
@@ -53,9 +55,9 @@ def build():
     src=gather()
     assets=web()
     artifacts={'fuentes.zip':bundle(src)}
-    common={k:src[k] for k in ['LICENSE','NOTICE.md','THIRD_PARTY_NOTICES','README.md']}
+    common={k:src[k] for k in ['LICENSE','NOTICE.md','THIRD_PARTY_NOTICES','README.md','README_LINUX.md']}
     artifacts['OpenCoach-web.zip']=bundle({**assets,**common,'fuentes.zip':artifacts['fuentes.zip']})
-    pc={name:data for name,data in src.items() if (name.endswith('.cmd') and name!='OpenCode-FreeLLMAPI.cmd') or name.startswith(('tools/library','tools/science','docs/usuarios/')) or name in {'tools/local_model.py','tools/launcher.py','docs/soporte.md','docs/CIENCIA.md','docs/BIBLIOTECA.md','docs/APK.md','docs/PRUEBAS.md','docs/ARQUITECTURA.md','docs/RECURSOS.md','SECURITY.md'}}
+    pc={name:data for name,data in src.items() if (name.endswith(('.cmd','.sh')) and name!='OpenCode-FreeLLMAPI.cmd') or name.startswith(('tools/library','tools/science','docs/usuarios/')) or name in {'tools/local_model.py','tools/launcher.py','tools/platform_support.py','docs/soporte.md','docs/CIENCIA.md','docs/BIBLIOTECA.md','docs/APK.md','docs/PRUEBAS.md','docs/ARQUITECTURA.md','docs/RECURSOS.md','SECURITY.md'}}
     artifacts['OpenCoach-Windows.zip']=bundle({**common,**pc,**{'frontend/dist/'+k:v for k,v in assets.items()},'entregas/fuentes.zip':artifacts['fuentes.zip']})
     for mode,name in [('debug','app-debug.apk'),('release','app-release-unsigned.apk')]:
         apk=ROOT/'frontend/android/app/build/outputs/apk'/mode/name

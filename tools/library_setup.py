@@ -1,4 +1,4 @@
-"""Instala únicamente las ruedas binarias revisadas de CPython 3.12 para Windows x64."""
+"""Instala únicamente las ruedas binarias revisadas de CPython 3.12 para Windows x64 y Linux x64."""
 from hashlib import sha256
 from pathlib import Path
 import subprocess
@@ -14,9 +14,12 @@ HASHES = {
 
 
 def install():
-    if sys.version_info[:2] != (3,12) or sys.platform != 'win32':
-        raise SystemExit('Abre con py -3.12 tools/library_setup.py en Windows x64.')
-    req = Path(__file__).with_name('library-requirements.txt')
+    if sys.version_info[:2] != (3,12) or sys.platform not in ('win32', 'linux'):
+        raise SystemExit('Abre con Python 3.12 en Windows x64 o Linux x64: tools/library_setup.py.')
+    name = 'library-requirements.txt' if sys.platform == 'win32' else f'library-requirements-{sys.platform}.txt'
+    req = Path(__file__).with_name(name)
+    if not req.is_file():
+        raise SystemExit('Falta un manifiesto de dependencias verificado para esta plataforma: ' + name)
     TARGET.mkdir(exist_ok=True, parents=True)
     subprocess.run([sys.executable, '-I', '-m', 'pip', '--isolated', '--disable-pip-version-check',
                     'install', '--target', str(TARGET/'deps'), '--only-binary=:all:', '--no-deps',
@@ -31,6 +34,7 @@ def install():
             raise SystemExit('Modelo distinto al revisado. No se ha instalado.')
         with file.open('xb') as out:
             out.write(model)
+    (TARGET/'interpreter.txt').write_text(sys.executable, encoding='utf-8')
     print('Lector de PDF y OCR local preparados.')
 
 

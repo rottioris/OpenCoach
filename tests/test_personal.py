@@ -1,4 +1,4 @@
-import unittest,tempfile,zipfile
+import os,unittest,tempfile,zipfile
 from pathlib import Path
 from tools import library as lib
 from tools import library_personal as private
@@ -75,7 +75,7 @@ class Personal(unittest.TestCase):
 
     def test_audio(self):
         import subprocess,shutil
-        if not shutil.which('ffmpeg') or not (lib.ENGINE/'audio/ggml-base.bin').exists():
+        if os.name != 'nt' or not shutil.which('ffmpeg') or not (lib.ENGINE/'audio/ggml-base.bin').exists():
             self.skipTest('Sin motor de voz')
         path=self.docs/'ejemplo.mp4'
         speech="""Add-Type -AssemblyName System.Speech
@@ -130,7 +130,7 @@ class Personal(unittest.TestCase):
         with zipfile.ZipFile(archive,'w') as z:
             z.writestr('llama-server.exe',b'server')
             z.writestr('bin/llama-completion.exe',b'local')
-        with patch.object(llm,'ROOT',self.data),patch.object(llm,'installed',return_value=archive):
+        with patch.object(llm,'ROOT',self.data),patch.object(llm,'WINDOWS',True),patch.object(llm,'installed',return_value=archive):
             llm.prepare(True)
             self.assertEqual((self.data/'llama-completion.exe').read_bytes(),b'local')
 
