@@ -1,0 +1,5 @@
+// Adaptado de openGym, Android sin instalación remota ni paquetes de animaciones.
+rootProject.name = "OpenCoach"
+include ':app'
+include ':capacitor-android'
+project(':capacitor-android').projectDir = new File('../node_modules/@capacitor/android/capacitor')

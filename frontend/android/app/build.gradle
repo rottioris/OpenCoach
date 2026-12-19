@@ -1,0 +1,46 @@
+// Adaptación independiente del módulo app de openGym. Ver docs/APK.md.
+apply plugin: 'com.android.application'
+
+def web = rootProject.file('../dist')
+def appConfig = rootProject.file('../capacitor.config.json')
+def appId = new groovy.json.JsonSlurper().parse(appConfig).appId
+def packagedAssets = layout.buildDirectory.dir('generated/webAssets')
+
+// El resultado solo contiene los archivos de la web actual y la configuración revisada.
+def prepareWeb = tasks.register('prepareWeb', Sync) {
+    into packagedAssets
+    from(web) { into 'public' }
+    from(appConfig)
+    doFirst {
+        if (!new File(web, 'index.html').isFile()) throw new GradleException('Compila frontend primero.')
+    }
+}
+
+android {
+    namespace = appId
+    compileSdk = rootProject.ext.compileSdkVersion
+    buildToolsVersion = '35.0.0'
+    defaultConfig {
+        applicationId appId
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName new groovy.json.JsonSlurper().parse(rootProject.file('../package.json')).version
+    }
+    buildTypes {
+        debug { applicationIdSuffix '.debug' }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+    sourceSets.main.assets.srcDir(packagedAssets)
+}
+
+preBuild.dependsOn prepareWeb
+dependencies {
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.activity:activity:$androidxActivityVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+}

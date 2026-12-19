@@ -1,0 +1,13 @@
+{
+  "appId": "org.opencoach.mobility",
+  "appName": "OpenCoach",
+  "webDir": "dist",
+  "loggingBehavior": "none",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "disable" }
+  }
+}

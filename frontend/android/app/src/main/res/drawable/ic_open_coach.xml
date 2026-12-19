@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dibujo original OpenCoach, 2026, AGPL-3.0-or-later -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp" android:viewportWidth="100" android:viewportHeight="100">
+    <path android:fillColor="#103F39" android:pathData="M24,0H76Q100,0 100,24V76Q100,100 76,100H24Q0,100 0,76V24Q0,0 24,0Z"/>
+    <path android:strokeColor="#C3F472" android:strokeWidth="13" android:strokeLineCap="round"
+        android:pathData="M78,37a30,30 0,1 0,-1,28"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="13" android:strokeLineCap="round"
+        android:pathData="M40,50h20"/>
+</vector>
