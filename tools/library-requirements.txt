@@ -1,3 +1,4 @@
 pypdfium2==5.15.2 --hash=sha256:74d1bace34fb01c660d0b64344d5a4b7d276942b7c6623c88ab59ea21c5acfbd
 pillow==13.0.0 --hash=sha256:ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b
 tesserocr==2.13.0 --hash=sha256:2659f0ebd5b203e976a738140e1f9ccb25bb22cb672aa6a6efb809ae348551fd
+olefile==0.47 --hash=sha256:543c7da2a7adadf21214938bb79c83ea12b473a4b6ee4ad4bf854e7715e13d1f

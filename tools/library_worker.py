@@ -12,7 +12,7 @@ sys.path.insert(0, str(DATA/'deps'))
 os.environ['OMP_THREAD_LIMIT'] = '1'
 
 
-def limit_memory():
+def limit_memory(mib=640):
     """JOB_OBJECT_LIMIT_PROCESS_MEMORY, solo Windows x64."""
     from ctypes import wintypes as win
 
@@ -33,7 +33,7 @@ def limit_memory():
     job = kernel.CreateJobObjectW(None, None)
     conf = Extended()
     conf.limits.flags = 0x100
-    conf.memory = 640 * 1024**2
+    conf.memory = mib * 1024**2
     if not (job and kernel.SetInformationJobObject(job, 9, c.byref(conf), c.sizeof(conf))
             and kernel.AssignProcessToJobObject(job, -1)):
         raise OSError('No se pudo limitar la memoria')
@@ -75,27 +75,118 @@ def page_data(page, preview):
     return dict(text=result[:90000], method='OCR', quality=score)
 
 
+def quill(raw):
+    """El directorio de Quill almacena referencias de 24 bytes en bloques enlazados."""
+    import struct
+    pos,seen,chunks=24,set(),[]
+    while pos!=0xffffffff:
+        if pos in seen or len(seen)>500 or pos+8>len(raw):
+            raise ValueError()
+        seen.add(pos)
+        count,next_pos=struct.unpack_from('<HI',raw,pos+2)
+        if count>2000 or pos+8+count*24>len(raw):
+            raise ValueError()
+        for i in range(count):
+            kind,start,length=struct.unpack_from('<2x4s10xII',raw,pos+8+24*i)
+            if kind==b'TEXT':
+                if start+length>len(raw) or length%2 or chunks:
+                    raise ValueError()
+                chunks.append(raw[start:start+length].decode('utf-16-le').replace('\0',' ').strip())
+        pos=next_pos
+    if not chunks or not chunks[0]:
+        raise ValueError()
+    return chunks[0]
+
+
+def blocks(body,page,preview,method):
+    start=0
+    chunks=[]
+    while start<len(body):
+        end=start+5000
+        if end<len(body):
+            cut=max(body.rfind(' ',start+4000,end),body.rfind('\n',start+4000,end))
+            if cut>start:
+                end=cut
+        chunks.append(body[start:end])
+        start=end
+    if not 1<=page<=len(chunks):
+        raise ValueError()
+    return dict(total=len(chunks),rows=[dict(page=i+1,label=str(i+1),method=method,
+                quality=None,text=chunks[i]) for i in range(page-1,min(len(chunks),page+(0 if preview else 31)))])
+
+
+def publisher(path,page,preview):
+    import olefile
+    key='Quill/QuillSub/CONTENTS'
+    with olefile.OleFileIO(path) as doc:
+        if doc.get_size(key)>12_000_000:
+            raise ValueError()
+        return blocks(quill(doc.openstream(key).read()),page,preview,'Bloque Publisher')
+
+
+def office(path,page,preview):
+    import re, zipfile
+    import xml.etree.ElementTree as ET
+    with zipfile.ZipFile(path) as archive:
+        if len(archive.infolist())>6000:raise ValueError
+        def xml(name):
+            info=archive.getinfo(name)
+            if info.file_size>12_000_000 or info.flag_bits&1:raise ValueError
+            raw=archive.read(name)
+            if b'<!' in raw or b'\0' in raw:raise ValueError
+            return ET.fromstring(raw)
+        def text(name):
+            root=xml(name)
+            return '\n'.join(''.join(t.text or '' for t in element.iter()
+                           if t.tag.rsplit('}',1)[-1]=='t') for element in root.iter()
+                           if element.tag.rsplit('}',1)[-1]=='p').strip()
+        if path.lower().endswith('.docx'):
+            return blocks(text('word/document.xml'),page,preview,'Bloque Word')
+        else:
+            key=lambda n:int(re.search(r'(\d+)\.xml$',n).group(1))
+            names=sorted([n for n in archive.namelist() if re.fullmatch(r'ppt/slides/slide\d+\.xml',n)],key=key)
+            if 'ppt/presentation.xml' in archive.namelist():
+                rels=xml('ppt/_rels/presentation.xml.rels')
+                targets={r.attrib['Id']:'ppt/'+r.attrib['Target'] for r in rels
+                         if r.get('TargetMode')!='External' and 'ppt/'+r.get('Target','') in names}
+                slides=(s for s in xml('ppt/presentation.xml').iter() if s.tag.rsplit('}',1)[-1]=='sldId')
+                names=[targets[next(v for k,v in s.items() if k.endswith('}id'))] for s in slides]
+            total=len(names)
+            chunks={i:text(names[i])[:90000] for i in range(page-1,min(total,page+(0 if preview else 31)))}
+            method='Diapositiva'
+        if not 1<=page<=total:raise ValueError
+        return dict(total=total,rows=[dict(page=i+1,label=str(i+1),method=method,
+                    quality=None,text=chunks[i]) for i in range(page-1,min(total,page+(0 if preview else 31)))])
+
 def extract(path, page, preview):
+    if path.lower().endswith('.pub'):return publisher(path,page,preview)
+    if path.lower().endswith(('.docx','.pptx')):return office(path,page,preview)
+    if path.lower().endswith('.mp4'):
+        sys.path.insert(0,str(Path(__file__).resolve().parent))
+        from library_audio import audio
+        return audio(path,page)
     import pypdfium2 as pdf
     rows = []
     with pdf.PdfDocument(path) as doc:
         total = len(doc)
         if not 1 <= page <= total <= 6000:
             raise ValueError()
-        for number in range(page, min(total + 1, page + (1 if preview else 4))):
+        for number in range(page, min(total + 1, page + (1 if preview else 24))):
             sheet = doc[number-1]
             try:
                 rows.append(dict(page=number, label=doc.get_page_label(number-1)[:64],
                                  **page_data(sheet, preview)))
+                if sum(r.get('method')!='texto' for r in rows)>=3:break
             finally:
                 sheet.close()
     return dict(total=total, rows=rows)
 
 
 if __name__ == '__main__':
-    limit_memory()
     try:
-        output = extract(**json.load(sys.stdin))
+        job=json.load(sys.stdin)
+        limit_memory(1536 if job['path'].lower().endswith('.mp4') else 640)
+        output = extract(**job)
     except Exception:
         output = dict(error=True)
     print(json.dumps(output, ensure_ascii=True))

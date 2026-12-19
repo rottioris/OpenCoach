@@ -27,7 +27,21 @@ def summary(info):
             f"Índice y OCR {info['indice']/2**20:.2f} MiB · espacio libre inicial {info['libre']/2**30:.1f} GiB.")
 
 
+def location(item):
+    method=item['method']
+    if method=='Audio':
+        return f"Audio desde {item['label']}"
+    if method in {'Bloque Word','Bloque Publisher','Diapositiva'}:
+        return f"{method} {item['page']}"
+    return f"PDF · página {item['page']} · {method}"
+
+
 class Window:
+    title='Biblioteca privada'
+    ask='Términos en español o inglés'
+    submit='Buscar'
+    readonly=False
+
     def __init__(self, root, data):
         self.root, self.data = root,data
         self.events = Queue()
@@ -35,31 +49,29 @@ class Window:
         self.busy = False
         self.hits = []
         self.status = tk.StringVar(value='Elige cinco PDF para probar o una carpeta para indexar por lotes.')
-        root.title('OpenCoach · Biblioteca privada')
+        root.title('OpenCoach · '+self.title)
         root.geometry('940x720')
         root.minsize(680,540)
         root.protocol('WM_DELETE_WINDOW',self.close)
         shell = ttk.Frame(root,padding=22)
         shell.pack(fill='both',expand=True)
-        ttk.Label(shell,text='Biblioteca privada',font=('Segoe UI',19,'bold')).pack(anchor='w')
+        ttk.Label(shell,text=self.title,font=('Segoe UI',19,'bold')).pack(anchor='w')
         ttk.Label(shell,text='Solo en este PC. Los documentos son material de consulta sin verificar. '
                   'Comprueba las cifras y tablas en la página original.',wraplength=630).pack(anchor='w',pady=8)
         controls = ttk.Frame(shell)
         controls.pack(fill='x')
         self.buttons = []
-        self.button(controls,'Piloto de 5 PDF',lambda:self.choose(True))
-        self.button(controls,'Indexar o reanudar carpeta',lambda:self.choose(False))
-        self.button(controls,'Reintentar fallos',lambda:self.choose(False,True))
-        ttk.Button(controls,text='Pausar',command=self.stop.set).pack(side='left')
+        self.controls(controls)
         self.status_box=ttk.Label(shell,textvariable=self.status,wraplength=620,foreground='#174F49')
         self.status_box.pack(anchor='w',pady=10)
         search = ttk.Frame(shell)
         search.pack(fill='x')
-        ttk.Label(search,text='Términos en español o inglés').pack(side='left')
+        ttk.Label(search,text=self.ask).pack(side='left')
         self.query = ttk.Entry(search,width=28)
         self.query.pack(side='left',fill='x',expand=True,padx=10)
         self.query.bind('<Return>',lambda _:self.find())
-        self.button(search,'Buscar',self.find)
+        self.button(search,self.submit,self.find)
+        self.response(shell)
         self.rows = tk.Listbox(shell,height=6,selectmode='browse',exportselection=False,
                               font=('Segoe UI',11),activestyle='underline')
         self.rows.pack(fill='x',pady=10)
@@ -68,9 +80,21 @@ class Window:
         self.details.pack(fill='both',expand=True)
         actions=ttk.Frame(shell)
         actions.pack(fill='x',pady=8)
-        self.button(actions,'Ver página original',self.preview)
-        self.button(actions,'Retirar del índice',self.remove)
+        self.button(actions,'Comprobar fuente',self.preview)
+        self.actions(actions)
         root.after(100,self.tick)
+
+    def controls(self,controls):
+        self.button(controls,'Piloto de 5 PDF',lambda:self.choose(True))
+        self.button(controls,'Indexar o reanudar carpeta',lambda:self.choose(False))
+        self.button(controls,'Reintentar fallos',lambda:self.choose(False,True))
+        ttk.Button(controls,text='Pausar',command=self.stop.set).pack(side='left')
+
+    def actions(self,actions):
+        self.button(actions,'Retirar del índice',self.remove)
+
+    def response(self,shell):
+        pass
 
     def button(self,parent,text,command):
         btn=ttk.Button(parent,text=text,command=command,padding=8)
@@ -87,11 +111,11 @@ class Window:
         self.status.set('Procesando en este equipo…')
         def task():
             try:
-                with Library(self.data) as bank:
+                with Library(self.data,readonly=self.readonly) as bank:
                     result=action(bank)
                 self.events.put(('done',done,result))
             except Exception as error:
-                text=str(error) if isinstance(error,ValueError) else 'No se pudo completar. Comprueba permisos, espacio y lector.'
+                text=str(error) if isinstance(error,ValueError) and not self.readonly else 'No se pudo completar. Comprueba permisos, espacio y lector.'
                 self.events.put(('done',self.status.set,text))
         threading.Thread(target=task).start()
 
@@ -163,7 +187,7 @@ class Window:
             self.hits=hits
             self.status.set(f'{len(hits)} coincidencias visibles · máximo cinco. Confirma la página antes de citar.')
             for item in hits:
-                self.rows.insert('end',f"{Path(item['origin']).name} · página {item['page']} · {item['method']}")
+                self.rows.insert('end',f"{Path(item['origin']).name} · {location(item)}")
             if hits:
                 self.rows.selection_set(0)
                 self.describe()
@@ -179,8 +203,8 @@ class Window:
         self.details.configure(state='normal')
         self.details.delete('1.0','end')
         if item:
-            info=f"{item['origin']} · PDF {item['page']} · etiqueta {item['label'] or 'sin etiqueta'}\n"
-            if item['method']!='texto':
+            info=f"{item['origin']} · {location(item)} · etiqueta {item['label'] or 'sin etiqueta'}\n"
+            if item['method'] in ('OCR','dudosa','vacía'):
                 info+=f"Confianza OCR {item['quality']}/100 · comprueba el original visualmente.\n"
             self.details.insert('end',info+item['fragment']+f"\n{item['version']}\nSHA-256 {item['sha']}")
         self.details.configure(state='disabled')
@@ -190,9 +214,15 @@ class Window:
         if not item:
             return
         def show(result):
-            self.status.set('Huella del documento y página comprobadas.')
+            self.status.set('Huella del original comprobada. Revisa la fuente antes de citar.')
             popup=tk.Toplevel(self.root)
-            popup.title(f"Página PDF {item['page']} · Solo lectura")
+            popup.title(f"{location(item)} · Solo lectura")
+            if 'img' not in result:
+                view=tk.Text(popup,wrap='word')
+                view.insert('1.0',result['text'])
+                view.configure(state='disabled')
+                view.pack(fill='both',expand=True)
+                return
             canvas=tk.Canvas(popup,width=740,height=600)
             popup.image=tk.PhotoImage(data=result['img'])
             canvas.create_image(0,0,anchor='nw',image=popup.image)

@@ -2,7 +2,13 @@
 
 Código funcional en 0aca6e0, documentación y empaquetado en 3d19d30. Este cierre actualiza pruebas, estado y aceptación. Usa git log -1 y git status -sb para comprobar la revisión actual y cambios posteriores. Sin remoto ni publicación. La extracción fue única. No repetir el preparador. Los artefactos locales quedan fuera de Git en entregas/. Revisar docs/DECISIONES.md, docs/PRUEBAS_MEMORIA.md y docs/PRUEBAS.md. La especificación local v6 prevalece.
 
-## Último resultado
+## Actualización de escritorio
+
+- Consulta personal en Windows separada del Coach público. Ver docs/BIBLIOTECA.md y D05. No buscar ni copiar configuraciones personales en el proyecto. El progreso de un lote se consulta con el comando de estado documentado. Nunca iniciar otro piloto ni repetir el preparador al retomar una sesión.
+- `py -3 -B -m unittest discover -s tests` pasó 46 pruebas sin omisiones. Las 20 de la web siguen verdes. Memoria técnica D05 verificada. La revisión documental sigue en 18 de 31. El orden de relevancia del modelo pequeño tiene limitaciones, documentadas en la guía. Quedan pendientes la evaluación de exactitud, el control del resultado al terminar el lote y la validación con el titular.
+- Los paquetes de la candidata inicial quedan separados de la instalación personal. No incluyen el índice, la selección privada ni motores descargados.
+
+## Último resultado de la candidata
 
 Instalación limpia de Windows con Python, fuentes sin openGym-src y build idéntico. Servidor de escritorio temporal en http://127.0.0.1:47835/ con py -3 -B tools/launcher.py. Node 26, Edge y FFmpeg para pruebas. No hay dependencias de IA en el producto manual. Desde raíz:
 

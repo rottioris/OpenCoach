@@ -49,7 +49,7 @@ def read_pdf(path, page, preview=False):
         'SYSTEMROOT','WINDIR','TEMP','TMP','LOCALAPPDATA','PATH'}}
     try:
         result = subprocess.run(worker_command('read'), input=packet, stdout=subprocess.PIPE,
-                                stderr=subprocess.DEVNULL, timeout=45, env=env,
+                                stderr=subprocess.DEVNULL, timeout=100 if path.suffix.lower()=='.mp4' else 45, env=env,
                                 creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0), check=True)
         data = json.loads(result.stdout)
         if data.get('error') or not data.get('rows'):
@@ -118,17 +118,20 @@ def paused(stop):
 
 
 class Library:
-    def __init__(self, data):
+    def __init__(self, data, readonly=False):
         self.data = data.resolve()
         if overlaps(self.data,ROOT):
             raise ValueError('El índice debe quedar fuera del proyecto.')
-        data.mkdir(exist_ok=True,parents=True)
+        if not readonly:
+            data.mkdir(exist_ok=True,parents=True)
         file = data/'biblioteca.sqlite'
         if not physical(data) or (file.exists() and link(file)):
             raise ValueError('Directorio privado no válido.')
-        self.db = sqlite3.connect(file)
+        self.db = sqlite3.connect(file.as_uri()+'?mode=ro',uri=True) if readonly else sqlite3.connect(file)
         self.db.row_factory = sqlite3.Row
-        self.db.executescript(SCHEMA)
+        self.db.execute('pragma temp_store=memory')
+        if not readonly:
+            self.db.executescript(SCHEMA)
 
     def __enter__(self):
         return self
@@ -179,7 +182,7 @@ class Library:
                                   (sha,row['page'],row['label'],row['method'],row['quality']))
             self.db.execute('insert into terms(rowid,body) values(?,?)',(ref.lastrowid,row['text']))
 
-    def _index_pdf(self,path,sha,st,stop,progress,info):
+    def _index_document(self,path,sha,st,stop,progress,info):
         doc = self.db.execute('select * from docs where sha=?',(sha,)).fetchone()
         if doc and doc['version'] != VERSION:
             with self.db:
@@ -236,7 +239,7 @@ class Library:
         info['indice'] = (self.data/'biblioteca.sqlite').stat().st_size
         return info
 
-    def index(self,folder,selected=None,stop=None,progress=lambda event: None):
+    def index(self,folder,selected=None,stop=None,progress=lambda event: None,*,audio=False):
         check_roots(folder,self.data)
         root = folder.resolve()
         started = time.monotonic()
@@ -246,6 +249,8 @@ class Library:
                    if Path(p[0]).is_relative_to(root)}
         errors, seen, processed = [], set(), set()
         files = walk(folder,errors) if selected is None else iter(selected)
+        if audio and selected is None:
+            files = sorted(files,key=lambda p: {'.pdf':2,'.mp4':1}.get(p.suffix.lower(),0))
         try:
             for path in files:
                 paused(stop)
@@ -264,10 +269,10 @@ class Library:
                     info['comprimidos'] += ext in ARCHIVES
                     info['duplicados'] += sha in seen
                     seen.add(sha)
-                    if ext == '.pdf' and sha not in processed:
-                        if not available():
+                    if (ext in {'.pdf','.docx','.pptx','.pub'} or (audio and ext=='.mp4')) and sha not in processed:
+                        if ext=='.pdf' and not available():
                             raise RuntimeError('Falta instalar el lector local.')
-                        self._index_pdf(path,sha,st,stop,progress,info)
+                        self._index_document(path,sha,st,stop,progress,info)
                         processed.add(sha)
                 except InterruptedError:
                     raise

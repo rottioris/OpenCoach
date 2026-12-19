@@ -12,8 +12,8 @@ EXT={'.md','.js','.jsx','.mjs','.py','.json','.xml','.css','.html','.webmanifest
 def approved(name):
     p=PurePosixPath(name)
     if not p.parts or p.is_absolute() or '..' in p.parts or '\\' in name or ':' in name:return False
-    if any(x.lower() in {'private','privado','biblioteca','media','node_modules','build','dist','.local','.git','data','backups'} for x in p.parts):return False
-    if p.name.startswith('.env') or p.name in {'config.toml','opencode.json','local.properties'}:return False
+    if any(x.lower() in {'private','privado','personal','biblioteca','media','node_modules','build','dist','.local','.git','data','backups'} for x in p.parts):return False
+    if p.name.startswith('.env') or p.name.lower() in {'origen.json','estado.json','config.toml','opencode.json','local.properties'}:return False
     if len(p.parts)==1:return name in FILES or p.suffix=='.md'
     return p.parts[0] in DIRS and (p.suffix in EXT or p.name=='LICENSE' or name in {
         'frontend/public/icon192.png','frontend/public/icon512.png','docs/INVESTIGAR_GITHUB.txt','tools/library-requirements.txt'})

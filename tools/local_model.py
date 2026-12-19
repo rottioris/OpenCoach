@@ -24,7 +24,8 @@ def prepare(install=False):
     with zipfile.ZipFile(archive) as z:
         for file in z.namelist():
             name=Path(file).name
-            if name!='llama-server.exe' and not name.endswith('.dll'):continue
+            optional=install and name=='llama-completion.exe'
+            if name!='llama-server.exe' and not optional and not name.endswith('.dll'):continue
             target=ROOT/name
             if install and not target.exists():target.write_bytes(z.read(file))
             if target.read_bytes()!=z.read(file):raise ValueError

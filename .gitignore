@@ -14,6 +14,9 @@
 *.gguf
 /entregas/
 privado/
+[Pp]ersonal/
+origen.json
+estado.json
 private/
 data/
 biblioteca/
