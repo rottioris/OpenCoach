@@ -12,6 +12,12 @@ import subprocess
 import sys
 import time
 
+if __package__:
+    from . import platform_support as platform
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import platform_support as platform
+
 ROOT = Path(__file__).resolve().parents[1]
 ENGINE = ROOT/'.local/library'
 VERSION = 'pdfium-5.15.2+tesserocr-2.13.0-es-en-v1'
@@ -39,18 +45,15 @@ def available():
 
 def worker_command(job):
     file = ROOT/('tests/test_library_fixtures.py' if job == 'fixtures' else 'tools/library_worker.py')
-    py = [sys.executable] if sys.version_info[:2] == (3,12) else ['py','-3.12']
-    return py + ['-I','-B',str(file)]
+    return platform.worker_python(ROOT) + ['-I','-B',str(file)]
 
 
 def read_pdf(path, page, preview=False):
     packet = json.dumps(dict(path=str(path), page=page, preview=preview)).encode('ascii')
-    env = {k:v for k,v in os.environ.items() if k.upper() in {
-        'SYSTEMROOT','WINDIR','TEMP','TMP','LOCALAPPDATA','PATH'}}
     try:
         result = subprocess.run(worker_command('read'), input=packet, stdout=subprocess.PIPE,
-                                stderr=subprocess.DEVNULL, timeout=100 if path.suffix.lower()=='.mp4' else 45, env=env,
-                                creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0), check=True)
+                                stderr=subprocess.DEVNULL, timeout=100 if path.suffix.lower()=='.mp4' else 45,
+                                env=platform.worker_env(), creationflags=platform.CREATE_NO_WINDOW, check=True)
         data = json.loads(result.stdout)
         if data.get('error') or not data.get('rows'):
             raise ValueError()
@@ -60,8 +63,10 @@ def read_pdf(path, page, preview=False):
 
 
 def link(path):
-    return path.is_symlink() or bool(getattr(path.lstat(),'st_file_attributes',0)
-                                     & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+    if path.is_symlink():
+        return True
+    return bool(getattr(path.lstat(),'st_file_attributes',0)
+                & getattr(stat,'FILE_ATTRIBUTE_REPARSE_POINT',0))
 
 
 def physical(path):

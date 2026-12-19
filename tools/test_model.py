@@ -1,10 +1,11 @@
 import urllib.request, subprocess, shutil, time, os, socket
 from local_model import prepare,command,ROOT
+from platform_support import CREATE_NO_WINDOW, worker_env
 
 model=prepare()
 with socket.socket() as check:
     check.bind(('127.0.0.1',47902))
-with subprocess.Popen(command(model),cwd=ROOT,env={k:os.environ[k] for k in ['SystemRoot','TEMP','USERPROFILE']},creationflags=subprocess.CREATE_NO_WINDOW) as process:
+with subprocess.Popen(command(model),cwd=ROOT,env=worker_env(),creationflags=CREATE_NO_WINDOW) as process:
     try:
         for _ in range(40):
             if process.poll() is not None: raise SystemExit('Servidor no disponible')

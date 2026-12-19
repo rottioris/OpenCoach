@@ -249,5 +249,10 @@ def search(db, topic, get=fetch, now=None):
 
 
 if __name__=="__main__":
-    from science_ui import main
-    main(Path(os.environ["LOCALAPPDATA"])/"OpenCoach"/"Evidencia"/"publica.sqlite")
+    if __package__:
+        from .science_ui import main
+        from . import platform_support as platform
+    else:
+        from science_ui import main
+        import platform_support as platform
+    main(platform.data_dir("OpenCoach", "Evidencia", "publica.sqlite"))

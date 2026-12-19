@@ -1,5 +1,6 @@
 """Cronometra cinco PDF de prueba y comprueba recuperación y retirada sin abrir otros archivos."""
 import ctypes as c
+import os
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
@@ -9,6 +10,9 @@ from library import Library, worker_command
 
 
 def peak():
+    if os.name != 'nt':
+        import resource
+        return round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,2)
     from ctypes.wintypes import DWORD
     class Memory(c.Structure):
         _fields_=[('cb',DWORD),('faults',DWORD),('peak',c.c_size_t),('rest',c.c_size_t*7)]

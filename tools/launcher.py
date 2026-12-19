@@ -42,7 +42,7 @@ def serve(root,port):
 
 if __name__=='__main__':
     if not (ROOT/'index.html').is_file():
-        sys.exit('Falta la web. Usa el paquete Windows o compila según README.md.')
+        sys.exit('Falta la web. Usa el paquete de tu sistema o compila según README.md.')
     try:
         server=serve(ROOT,47835)
     except OSError:
