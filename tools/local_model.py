@@ -31,7 +31,7 @@ def prepare(install=False):
     return installed(*FILES[1],install)
 
 def command(model):
-    return [str(ROOT/'llama-server.exe'),'-m',str(model),'--host','127.0.0.1','--port','47902','--alias','qwen-local','-t','3','-c','2048','-np','1','--no-webui','--no-mmap','--no-warmup','--log-disable']
+    return [str(ROOT/'llama-server.exe'),'-m',str(model),'--host','127.0.0.1','--port','47902','--alias','qwen-local','-t','3','-c','2048','-np','1','--no-webui','--offline','--no-agent','--cors-origins','http://127.0.0.1:47835','--no-cors-credentials','--no-warmup','--log-disable']
 if __name__=='__main__':
     try:
         install='--preparar' in sys.argv

@@ -1,17 +1,29 @@
 const CACHE='opencoach-__BUILD__'
 const LAZY = '__LAZY__'
-const urls=['./','./index.html','./app.webmanifest','./icon.svg',...JSON.parse(LAZY)]
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(urls))))
+const urls=['./','./index.html','./app.webmanifest','./icon.svg','./icon192.png','./icon512.png',...JSON.parse(LAZY)]
+const hashes='__HASHES__'
+async function valid(response,url){
+ if(!response?.ok)return false
+ const digest=await crypto.subtle.digest('SHA-256',await response.arrayBuffer())
+ return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('')===hashes[url]
+}
+async function verify(){
+ const cache=await caches.open(CACHE),missing=[]
+ for(const url of urls){
+  try{
+   if(await valid(await cache.match(url),url))continue
+   const fresh=await fetch(url,{cache:'no-store'})
+   if(await valid(fresh.clone(),url)){await cache.put(url,fresh);continue}
+  }catch{}
+  missing.push(url)
+ }
+ return missing
+}
+self.addEventListener('install',e=>e.waitUntil(verify().then(bad=>{if(bad.length)throw Error('Recursos incompletos')})))
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
 self.addEventListener('message',e=>{
  if(e.data==='verify')e.waitUntil((async()=>{
-   const cache=await caches.open(CACHE)
-   const missing=[]
-   for(const url of urls){
-    const r=await cache.match(url)
-    if(!r?.ok||!(await r.arrayBuffer()).byteLength)missing.push(url)
-   }
-   e.ports[0].postMessage(missing)
+   e.ports[0].postMessage(await verify())
  })())
 })
 self.addEventListener('fetch',e=>{

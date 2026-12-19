@@ -5,7 +5,7 @@ import webbrowser, sys, re
 
 ROOT=Path(__file__).resolve().parents[1]/'frontend/dist'
 TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css',
-       '.svg':'image/svg+xml','.webmanifest':'application/manifest+json','.png':'image/png'}
+       '.svg':'image/svg+xml','.webmanifest':'application/manifest+json','.png':'image/png','.zip':'application/zip'}
 def serve(root,port):
     class Web(BaseHTTPRequestHandler):
         def log_message(self,*args):
@@ -15,6 +15,15 @@ def serve(root,port):
             if self.headers.get('Host')!='127.0.0.1:'+str(self.server.server_port):
                 return self.send_error(403)
             name='index.html' if self.path=='/' else self.path[1:]
+            if name=='fuentes.zip':
+                archive=root.parents[1]/'entregas/fuentes.zip'
+                if not archive.is_file():return self.send_error(404)
+                self.send_response(200)
+                self.send_header('Content-Type','application/zip')
+                self.send_header('Content-Length',str(archive.stat().st_size))
+                self.end_headers()
+                self.wfile.write(archive.read_bytes())
+                return
             if not re.fullmatch(r'index\.html|sw\.js|icon(?:\.svg|192\.png|512\.png)|app\.webmanifest|assets/[\w-]+\.(?:js|css)',name):
                 return self.send_error(404)
             path=(root/name).resolve()

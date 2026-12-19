@@ -10,6 +10,9 @@
 *.pem
 *.key
 *.pfx
+*.p12
+*.gguf
+/entregas/
 privado/
 private/
 data/
