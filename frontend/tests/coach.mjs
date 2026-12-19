@@ -1,6 +1,6 @@
-import { chromium } from 'playwright'
+import { launch } from './browser.mjs'
 import { strict as assert } from 'node:assert'
-const browser = await chromium.launch({ channel: 'msedge' })
+const browser = await launch()
 const real = process.argv.includes('--real')
 try {
   const page = await browser.newPage()

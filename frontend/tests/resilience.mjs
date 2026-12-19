@@ -1,8 +1,7 @@
-import { chromium } from 'playwright'
+import { launch } from './browser.mjs'
 import { strict as assert } from 'node:assert'
 import axe from 'axe-core'
-const browser = await chromium.launch({
-  channel: 'msedge',
+const browser = await launch({
   args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'],
 })
 try {
