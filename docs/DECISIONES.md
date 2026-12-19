@@ -1,0 +1,6 @@
+# Decisiones vigentes · 19 de diciembre de 2026
+
+- D01. Partir del cliente React y Android de RobbertSC/openGym b6cfe2bbd3f099523ffbf2677438864e9a09a06f con AGPL y avisos. El historial inicial limpio evita redistribuir Gym visual. Reconsiderar componentes si falla la auditoría del paquete. Sin cuentas, sincronización clínica ni servicios obligatorios.
+- D02. El traspaso se basa en ESTADO.md, Git y pruebas. AgentMemory solo añade notas técnicas públicas explícitas. Se descartan hooks y plugins de captura. Revisar ante cambios de versión o si falla el aislamiento. La memoria, los expedientes y el índice de libros son independientes.
+- D03. Autorizados almacenamiento de desarrollo exclusivo bajo LocalAppData, pruebas locales de ambos editores, puertos efímeros solo de bucle local y herramientas aisladas JDK 21, SDK 36 (términos aceptados) y Gradle. Sin emulador. Proveedor identificado como tashfeenahmed/freellmapi. Esta identificación no concede uso de claves, facturación o envío de datos.
+- D04. La prioridad es demostrar la sesión de 25 minutos en frío sobre la base antes de ampliar el catálogo. La evidencia de navegador no sustituye móviles físicos. Mantener los 31 criterios sin alterar sus umbrales.

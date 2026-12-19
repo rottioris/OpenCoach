@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "routerpersonal": {
+      "name": "Router personal",
+      "env": ["FREELLM_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {"baseURL":"https://reemplazar.invalid/v1"},
+      "models": {"REEMPLAZAR_ID_REAL":{"name":"Modelo verificado con herramientas"}}
+    }
+  }
+}

@@ -1,0 +1,250 @@
+[
+  {
+    "id": "A01",
+    "criterio": "openGym identificado por SHA y licencia, medios restringidos ausentes de historial y paquetes, sustitutos auditados",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A02",
+    "criterio": "Instalación reproducible en Windows y arranque sin Codex ni OpenCode",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A03",
+    "criterio": "Rutina y recursos verificados en frío con PC apagado en iPhone",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A04",
+    "criterio": "Rutina y recursos verificados en frío con PC apagado en Android",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A05",
+    "criterio": "Series, carga, duración, pausas, edición y recuperación tras cierre",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A06",
+    "criterio": "Intercambio cifrado y restauración con conflicto, corrupción y doble importación",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A07",
+    "criterio": "Intercambio exclusivamente manual por archivo privado sin cuentas ni servidor clínico. Importación idempotente entre PC y móvil.",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A08",
+    "criterio": "Biblioteca privada con indexación reanudable, duplicados y OCR por página",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A09",
+    "criterio": "Consultas con página verificable, búsqueda científica automática y estado de retractación",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A10",
+    "criterio": "Proveedor autorizado probado con datos ficticios, control de cuota y funcionamiento sin IA",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A11",
+    "criterio": "Generación en tarjetas, catálogo y restricciones validadas en todas las rutas",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A12",
+    "criterio": "Mapa corporal, historial de molestias y comparación de movilidad",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A13",
+    "criterio": "Cámara local experimental, prueba angular, privacidad y modo manual",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A14",
+    "criterio": "Revisión semanal con cambios explicados, aprobación y reversión",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A15",
+    "criterio": "Seguridad, aislamiento de perfiles, inyección indirecta y secretos",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A16",
+    "criterio": "Accesibilidad, migraciones y actualización sin pérdida de sesión",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A17",
+    "criterio": "Licencias y avisos por código, medios y modelos, originales privados excluidos",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A18",
+    "criterio": "Paquete final, guía de uso, pruebas reproducibles, copia y protocolo de mantenimiento",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A19",
+    "criterio": "Perfil independiente sin proveedor con evaluación, borrador y edición local",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A20",
+    "criterio": "Profesional crea dos expedientes separados y entrega solo los campos autorizados",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A21",
+    "criterio": "Firma profesional comprobada por huella independiente, confidencialidad y revisión inmutable",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A22",
+    "criterio": "Paciente puede pausar, omitir y reportar sin modificar la prescripción",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A23",
+    "criterio": "Informe privado importado por el emisor correcto sin reasignación ni cambios automáticos",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A24",
+    "criterio": "APK Android propio instalado, actualización preservando datos y firma de distribución verificada",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A25",
+    "criterio": "Revisión de pertinencia en fisioterapia, kinesiología y medicina deportiva con referencias verificables",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A26",
+    "criterio": "Manuales por rol, documentación de cada cambio, pruebas de comprensión y límites de revisión clínica",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A27",
+    "criterio": "Primera apertura con base de conocimiento real, sin libros personales ni CLI de desarrollo",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A28",
+    "criterio": "Coach con modelo local intercambiable, conexión y reinicio comprobados",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A29",
+    "criterio": "Coach con proveedor compatible autorizado desde la app y sin exponer claves",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A30",
+    "criterio": "Indexación incremental, citas verificables, retirada de documentos y aislamiento de fuentes",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  },
+  {
+    "id": "A31",
+    "criterio": "Respuesta convertida en tarjetas con validación de rol y sesión conservada sin IA",
+    "estado": "pendiente",
+    "prueba": "",
+    "resultado": "",
+    "archivo": ""
+  }
+]

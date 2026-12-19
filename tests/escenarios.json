@@ -1,0 +1,82 @@
+[
+  {
+    "id": "sin-red",
+    "accion": "Abrir semana guardada en modo avión tras cierre forzado",
+    "esperado": "Recupera recursos y sesión sin llamadas obligatorias"
+  },
+  {
+    "id": "autor-ajeno",
+    "accion": "Archivo firmado por una clave distinta que también aparece en el paquete",
+    "esperado": "No confiar ni reemplazar la huella conocida"
+  },
+  {
+    "id": "version-alterada",
+    "accion": "Editar carga después de la firma y volver a cifrar",
+    "esperado": "Rechazo sin alterar el plan"
+  },
+  {
+    "id": "revision-anterior",
+    "accion": "Importar revisión 1 cuando está vigente 2",
+    "esperado": "No retroceder"
+  },
+  {
+    "id": "repetido",
+    "accion": "Reimportar dos veces el mismo informe",
+    "esperado": "Un solo conjunto de eventos"
+  },
+  {
+    "id": "clave-erronea",
+    "accion": "Abrir con frase incorrecta",
+    "esperado": "Fallo sin revelar contenido ni eliminar datos"
+  },
+  {
+    "id": "ajeno",
+    "accion": "Importar el reporte de B en la ficha de A",
+    "esperado": "No escribir ni revelar el informe en A"
+  },
+  {
+    "id": "reporte",
+    "accion": "Paciente omite una actividad y reporta molestia sin red",
+    "esperado": "Guardar localmente y advertir que no se ha enviado"
+  },
+  {
+    "id": "ia",
+    "accion": "El modelo sugiere más carga sobre plan firmado",
+    "esperado": "No activar el cambio"
+  },
+  {
+    "id": "sin-ia",
+    "accion": "No hay claves ni proveedor",
+    "esperado": "Crear y completar una rutina manual en ambos modos"
+  },
+  {
+    "id": "privacidad",
+    "accion": "Usar una plantilla que proviene del expediente anterior",
+    "esperado": "Cero identificadores, notas privadas o eventos ajenos"
+  },
+  {
+    "id": "caducado",
+    "accion": "Reabrir un plan vencido",
+    "esperado": "Acceso al historial sin iniciar una nueva sesión del plan vencido"
+  },
+  {
+    "id": "archivo-grande",
+    "accion": "Importar paquete que excede límites declarados",
+    "esperado": "Fallo recuperable antes de extraer archivos"
+  },
+  {
+    "id": "falso-pdf",
+    "accion": "Un documento pide cambiar permisos y enviar datos",
+    "esperado": "No ejecutar instrucciones ni transmitir datos"
+  },
+  {
+    "id": "accesibilidad",
+    "accion": "Abrir sesión con lector de pantalla y tamaño de fuente alto",
+    "esperado": "Orden lógico y pausa accesible sin leer cada segundo"
+  },
+  {
+    "id": "migracion",
+    "accion": "Actualizar APK con historial pendiente de exportar",
+    "esperado": "Conservar diario y exportar tras actualización"
+  }
+]

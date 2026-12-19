@@ -1,0 +1,14 @@
+# OpenCoach · Entrena a tu manera
+Aplicación abierta de fuerza y movilidad. Nombre elegido por el usuario. Identificador sugerido para el repositorio: opencoach-mobility. No se ha verificado disponibilidad de marca. Presentar la aplicación como derivada independiente sin logos ni apariencia de respaldo oficial.
+
+## Base confirmada
+Partir de [RobbertSC/openGym](https://github.com/RobbertSC/openGym). Antes de importar, registrar commit, origen, licencias y estructura de recursos. Ejecutar en una copia aislada sin claves. Incorporar solo archivos autorizados en un historial nuevo, sin adjuntar el historial original con materiales restringidos. Preservar créditos, avisos de copyright y LICENSE. Documentar cambios y fechas. Mantener AGPL v3 según la licencia del commit y ofrecer el código fuente correspondiente a los usuarios de la versión modificada por red. Mantener disponible una guía de compilación e instalación reproducible.
+
+Excluir las ilustraciones y animaciones de Gym visual de la distribución de OpenCoach y de su historial público. Revisar recursos incrustados, iconos, CDN, scripts de descarga, miniaturas, cachés, pruebas y paquetes móviles. No descargar sustitutos desde el mismo origen en tiempo de ejecución. Crear un registro por recurso con autor, URL, hash, permisos, cambios y atribución. Sustituir por medios propios o de redistribución comprobada y técnicamente revisados. Mostrar texto accesible si falta un recurso. No marcar una sesión como descargada con demostraciones si falta un medio requerido. Comprobar en frío, sin red y sin PC. Evitar exponer el corpus de usuarios, incluso en pruebas o capturas.
+
+## Disciplina de desarrollo
+Se incluye el archivo original [unclebob/ub-mode](https://github.com/unclebob/ub-mode/blob/master/SKILL.md), de Robert C. Martin, junto con su licencia MIT en .agents/skills/ub-mode/. Copia obtenida el 17 de diciembre de 2026. Los hashes de ambos archivos están fijados en tests/test_opencoach.py. No se instalaron los programas de análisis auxiliares.
+
+El coordinador y cada agente que modifique código deben leer el archivo. Trabajar con una prueba de comportamiento que falle por el motivo esperado, cambio mínimo, comprobación y refactorización. Registrar comandos y resultado antes y después. Si una prueba honesta no es viable, documentar la comprobación alternativa. Revisar complejidad, duplicación y mutaciones en módulos críticos. Verificar compatibilidad, licencia y seguridad de Crapper, Dryer y Mutator antes de instalarlos. Registrar métricas pendientes o equivalentes y no inventar resultados.
+
+Las recomendaciones de Git y limpieza de la skill se subordinan al consentimiento del usuario. No hacer push, crear remotos, borrar recursos originales o publicar automáticamente. La app final funcionará sin herramientas de desarrollo instaladas.

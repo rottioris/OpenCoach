@@ -1,0 +1,18 @@
+{
+ "version":1,
+ "reviewed":"2026-12-17",
+ "sources":[
+  {"id":"open-rehab","mode":"review_before_import","url":"https://github.com/cutemo0953/open-rehab-exercises","use":"Catálogo de ejercicios y traducciones. Verificar versión, licencias, atribución y revisión individual. No importar dosis como prescripciones."},
+  {"id":"openstax","mode":"link_only","url":"https://github.com/openstax/osbooks-anatomy-physiology","use":"Anatomía y fisiología. Revisar condiciones NC y SA antes de cualquier reutilización."},
+  {"id":"pubmed","mode":"api","url":"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/","use":"Descubrimiento mediante ESearch y EFetch. Identificar metadatos y resúmenes."},
+  {"id":"europepmc","mode":"api","url":"https://www.ebi.ac.uk/europepmc/webservices/rest/","use":"Contrastar y recuperar textos autorizados."},
+  {"id":"pmc-oa","mode":"license_per_item","url":"https://pmc.ncbi.nlm.nih.gov/tools/openftlist/","use":"Usar servicios permitidos y comprobar el permiso de cada artículo."},
+  {"id":"pedro","mode":"manual","url":"https://pedro.org.au/spanish/","use":"Solo consulta humana. Sin robots ni descargas automáticas."},
+  {"id":"scholar","mode":"manual","url":"https://scholar.google.com/","use":"Solo enlace de búsqueda asistida."}
+ ],
+ "papers":[
+  {"pmid":"39401870","topic":"Dolor patelofemoral","status":"reference_only","limit":"No extrapolar a todo dolor anterior de rodilla."},
+  {"pmid":"36731908","topic":"Rehabilitación después de reconstrucción del LCA","status":"reference_only","limit":"Contexto posoperatorio. No extrapolar a sospecha no confirmada ni manejo conservador."},
+  {"pmid":"40165544","topic":"Tendinopatía del manguito rotador","status":"reference_only","limit":"No atribuir esta condición a toda molestia del hombro."}
+ ]
+}
