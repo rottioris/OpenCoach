@@ -101,3 +101,16 @@ test('chat compatible solo envía catálogo público, sin secretos persistentes'
   await assert.rejects(connect(cfg, '', 'chat', async () => Response.json({})))
   await assert.rejects(connect({ ...cfg, url: 'http://example.org' }, '', 'chat'))
 })
+test('carga observada, repeticiones y corrección conservan objetivo y descanso', () => {
+  const p = template(prefs)
+  p.ex = [{ ...p.ex.find(x=>x.id==='heel'),kg:5 }]
+  const s = start(p,'solo')
+  const next = record(s,{value:6,kg:3,rpe:4},0)
+  assert.equal(next.events[0].kg,3)
+  assert.equal(next.entries[0].sets[0].r,6)
+  const amended=correct(next,{value:7,kg:2.5})
+  assert.equal(amended.entries[0].sets[0].w,2.5)
+  assert.equal(amended.plan.ex[0].kg,5)
+  assert.equal(amended.plan.ex[0].dose,10)
+  assert.equal(amended.until,next.until)
+})

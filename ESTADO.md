@@ -1,14 +1,24 @@
-# OpenCoach · 19 de diciembre de 2026 · main
+# OpenCoach · 19 de diciembre de 2026 · main · 0.1.0 candidata
 
-Primera versión local funcional. Consultar git log -1 y git status -sb antes de cambiar. Sin remoto ni publicación. El encargo privado se conserva fuera del índice. La memoria documental es suficiente para continuar. Ver docs/PRUEBAS_MEMORIA.md y docs/DECISIONES.md.
+Código funcional en 0aca6e0, documentación y empaquetado en 3d19d30. Este cierre actualiza pruebas, estado y aceptación. Usa git log -1 y git status -sb para comprobar la revisión actual y cambios posteriores. Sin remoto ni publicación. La extracción fue única. No repetir el preparador. Los artefactos locales quedan fuera de Git en entregas/. Revisar docs/DECISIONES.md, docs/PRUEBAS_MEMORIA.md y docs/PRUEBAS.md. La especificación local v6 prevalece.
 
-Última demostración con Edge y producción. Desde frontend, npm.cmd run build y node tests/journey.mjs recuperaron una sesión de 25 min, una serie y molestia tras cierre con servidor detenido y sin red. Desde raíz, py -3 -B tools/launcher.py sirve http://127.0.0.1:47835/ y en otra consola node frontend/tests/flows.mjs verificó dos expedientes, importación y retorno cifrado, informe repetido, pausa, bloqueo y reapertura. Trabajo local en frontend, tools y tests. Verificación documental inicial 0/31. No equivale al estado real de los recorridos.
+## Último resultado
 
-Android compiló debug verificada y release sin firma con Gradle aislado. No hay móviles, claves reales, emulador ni revisión clínica. Memoria MCP autónoma y dos instancias Codex comprobadas. Falta comprobar OpenCode. Biblioteca OCR y ciencia de escritorio separadas en docs/BIBLIOTECA.md y docs/CIENCIA.md. Solo sintéticos.
-1. Reproducir pruebas de regresión y verificar los cambios del cliente, perfiles y permisos.
-2. Recompilar APK tras regenerar dist con py -3 -B tools/android.py --offline --release y auditar los artefactos.
-3. Completar registro de evidencia y exportación limpia. Continuar por los primeros criterios alcanzables.
-Siguiente comando desde raíz
-```
-py -3 -B -m unittest discover -s tests -v
+Instalación limpia de Windows con Python, fuentes sin openGym-src y build idéntico. Servidor de escritorio temporal en http://127.0.0.1:47835/ con py -3 -B tools/launcher.py. Node 26, Edge y FFmpeg para pruebas. No hay dependencias de IA en el producto manual. Desde raíz:
+
+- py -3 -B -m unittest discover -s tests -v pasó 32 pruebas. npm.cmd --prefix frontend test pasó 20.
+- npm.cmd --prefix frontend run build y los seis recorridos de docs/PRUEBAS.md pasaron. Sesión de 25 minutos recuperada sin red, dos expedientes, retorno firmado e idempotente, ajuste semanal reversible y cámara sintética.
+- py -3 -B tools/test_model.py pasó con Qwen y servidor efímero. Para repetir, mantener activo el iniciador de Windows y libre el puerto 47902. Libros privados no utilizados. Pruebas de OCR y consulta pública en docs/BIBLIOTECA.md y docs/CIENCIA.md.
+- py -3 -B tools/android.py --offline --release produjo APK de depuración con firma v2 y APK de distribución sin firma. Sin emulador ni instalación. Ejecutar tools/package.py y tools/test_install.py después de actualizar artefactos y versionar fuentes.
+- Memoria MCP persistente probada en procesos separados y dos clientes Codex efímeros. OpenCode 2.2.5 lee la configuración pero no anuncia el servidor. El iniciador de mantenimiento OpenCode-FreeLLMAPI.cmd usa perfil privado aislado. Prueba del proveedor con modelo sintético correcta. No guardar la clave en el proyecto.
+- py -3 -B tools/entrega.py devuelve 1 con 18 de 31 verificados. Los trece motivos están en ACEPTACION.json. Consultar SHA256SUMS.txt de entregas para identificar los paquetes actuales.
+
+## Próximas tareas
+1. Repetir control de entrega. Si hay dispositivos y origen HTTPS autorizados, ensayar A03, A04 y A07. No publicar, firmar ni instalar en dispositivos sin autorización. Si faltan, pasar al punto 2.
+2. Completar revisión de dependencias, restricciones, privacidad y migraciones. Avanzar A13, A15, A16 y A17 con cámara real y lectores disponibles. Reproducir el fallo de descubrimiento de MCP en OpenCode sin alterar preferencias globales.
+3. Con autorización y credencial renovada introducida localmente, validar FreeLLMAPI, costes y modelo de herramientas. Coordinar firma del titular, revisión clínica, comprensión humana y cierre A18. Codex mantiene el desarrollo hasta aceptación.
+
+Siguiente comando exacto desde raíz
+```powershell
+py -3 -B tools/entrega.py
 ```

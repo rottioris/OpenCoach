@@ -2,25 +2,25 @@
   {
     "id": "A01",
     "criterio": "openGym identificado por SHA y licencia, medios restringidos ausentes de historial y paquetes, sustitutos auditados",
-    "estado": "pendiente",
-    "prueba": "",
-    "resultado": "",
-    "archivo": ""
+    "estado": "verificado",
+    "prueba": "py -3 -B tools/package.py y git log --name-only, docs/RECURSOS.md",
+    "resultado": "SHA b6cfe2b verificado por preparador, AGPL y avisos conservados. Sin archivos restringidos en historial ni paquetes. Sustitutos propios con hash.",
+    "archivo": "docs/RECURSOS.md"
   },
   {
     "id": "A02",
     "criterio": "Instalación reproducible en Windows y arranque sin Codex ni OpenCode",
-    "estado": "pendiente",
-    "prueba": "",
-    "resultado": "",
-    "archivo": ""
+    "estado": "verificado",
+    "prueba": "py -3 -B tools/test_install.py",
+    "resultado": "Copia aislada de Windows arrancó con Python sin CLI de IA, web idéntica al recompilar y recorrido en Edge.",
+    "archivo": "docs/PRUEBAS.md"
   },
   {
     "id": "A03",
     "criterio": "Rutina y recursos verificados en frío con PC apagado en iPhone",
     "estado": "pendiente",
     "prueba": "",
-    "resultado": "",
+    "resultado": "Pendiente iPhone real, instalación HTTPS, modo avión y PC apagado.",
     "archivo": ""
   },
   {
@@ -28,95 +28,95 @@
     "criterio": "Rutina y recursos verificados en frío con PC apagado en Android",
     "estado": "pendiente",
     "prueba": "",
-    "resultado": "",
+    "resultado": "Pendiente Android real en frío, sin PC y en modo avión.",
     "archivo": ""
   },
   {
     "id": "A05",
     "criterio": "Series, carga, duración, pausas, edición y recuperación tras cierre",
-    "estado": "pendiente",
-    "prueba": "",
-    "resultado": "",
-    "archivo": ""
+    "estado": "verificado",
+    "prueba": "npm.cmd --prefix frontend test y node frontend/tests/resilience.mjs",
+    "resultado": "Series por tiempo y repeticiones, 5 kg previstos frente a 2,5 registrados, corrección, cuota y reapertura. Pausa reproducida en flows y journey.",
+    "archivo": "docs/PRUEBAS.md"
   },
   {
     "id": "A06",
     "criterio": "Intercambio cifrado y restauración con conflicto, corrupción y doble importación",
-    "estado": "pendiente",
-    "prueba": "",
-    "resultado": "",
-    "archivo": ""
+    "estado": "verificado",
+    "prueba": "node --test frontend/tests/exchange.test.mjs frontend/tests/roles.test.mjs y node frontend/tests/flows.mjs",
+    "resultado": "Copia cifrada restaurada. Se rechazaron alteración, conflicto, emisor y frase incorrectos. Repetir informe no duplicó.",
+    "archivo": "docs/PRUEBAS.md"
   },
   {
     "id": "A07",
     "criterio": "Intercambio exclusivamente manual por archivo privado sin cuentas ni servidor clínico. Importación idempotente entre PC y móvil.",
     "estado": "pendiente",
     "prueba": "",
-    "resultado": "",
+    "resultado": "Prueba entre dos contextos de navegador superada. Falta transferencia PC a móvil físico.",
     "archivo": ""
   },
   {
     "id": "A08",
     "criterio": "Biblioteca privada con indexación reanudable, duplicados y OCR por página",
-    "estado": "pendiente",
-    "prueba": "",
-    "resultado": "",
-    "archivo": ""
+    "estado": "verificado",
+    "prueba": "py -3.12 -B -m unittest discover -s tests -p test_library.py -v",
+    "resultado": "Cinco archivos sintéticos, detección de duplicado y dañado, dos páginas con OCR. Pausa y reanudación sin reprocesar páginas válidas.",
+    "archivo": "docs/BIBLIOTECA.md"
   },
   {
     "id": "A09",
     "criterio": "Consultas con página verificable, búsqueda científica automática y estado de retractación",
-    "estado": "pendiente",
-    "prueba": "",
-    "resultado": "",
-    "archivo": ""
+    "estado": "verificado",
+    "prueba": "py -3.12 -B tools/library_benchmark.py y pruebas test_science.py más consulta pública en Ciencia",
+    "resultado": "5/5 citas con página. Consulta general en dos índices, 18 referencias únicas. Alertas de metadatos y estado desconocido explícito si falta información.",
+    "archivo": "docs/CIENCIA.md"
   },
   {
     "id": "A10",
     "criterio": "Proveedor autorizado probado con datos ficticios, control de cuota y funcionamiento sin IA",
     "estado": "pendiente",
     "prueba": "",
-    "resultado": "",
+    "resultado": "Hay modelo local real y cuotas simuladas. El router externo devolvió 401 sin clave. Falta probar con autorización segura y clave renovada.",
     "archivo": ""
   },
   {
     "id": "A11",
     "criterio": "Generación en tarjetas, catálogo y restricciones validadas en todas las rutas",
-    "estado": "pendiente",
-    "prueba": "",
-    "resultado": "",
-    "archivo": ""
+    "estado": "verificado",
+    "prueba": "npm.cmd --prefix frontend test y node frontend/tests/coach.mjs",
+    "resultado": "Tarjetas revisables. Validador común probó unidades, ejercicios, fuentes y límites en plantilla, IA, aprobación, aceptación e inicio.",
+    "archivo": "docs/PRUEBAS.md"
   },
   {
     "id": "A12",
     "criterio": "Mapa corporal, historial de molestias y comparación de movilidad",
-    "estado": "pendiente",
-    "prueba": "",
-    "resultado": "",
-    "archivo": ""
+    "estado": "verificado",
+    "prueba": "node frontend/tests/weekly.mjs y node frontend/tests/resilience.mjs",
+    "resultado": "Mapa y selector de codo, dos registros de molestia y movilidad comparables con cambio de 4 grados, ángulo sintético de 90.",
+    "archivo": "docs/PRUEBAS.md"
   },
   {
     "id": "A13",
     "criterio": "Cámara local experimental, prueba angular, privacidad y modo manual",
     "estado": "pendiente",
     "prueba": "",
-    "resultado": "",
+    "resultado": "Cámara simulada y geometría correctas. Marcación y visibilidad manuales, sin detección automática de orientación u oclusión ni prueba con cámara física.",
     "archivo": ""
   },
   {
     "id": "A14",
     "criterio": "Revisión semanal con cambios explicados, aprobación y reversión",
-    "estado": "pendiente",
-    "prueba": "",
-    "resultado": "",
-    "archivo": ""
+    "estado": "verificado",
+    "prueba": "node frontend/tests/weekly.mjs y npm.cmd --prefix frontend test",
+    "resultado": "Esfuerzo alto declarado generó propuesta explicada. Aceptación redujo 24 min 15 s a 16 min 10 s y revertir restauró el original. Sin progresión ante molestia.",
+    "archivo": "docs/PRUEBAS.md"
   },
   {
     "id": "A15",
     "criterio": "Seguridad, aislamiento de perfiles, inyección indirecta y secretos",
     "estado": "pendiente",
     "prueba": "",
-    "resultado": "",
+    "resultado": "Pruebas defensivas parciales. Falta revisión integral, perfiles en dispositivos y aislamiento frente a documentos hostiles.",
     "archivo": ""
   },
   {
@@ -124,7 +124,7 @@
     "criterio": "Accesibilidad, migraciones y actualización sin pérdida de sesión",
     "estado": "pendiente",
     "prueba": "",
-    "resultado": "",
+    "resultado": "Axe, teclado y cuota probados. Faltan lectores de pantalla y migración entre versiones reales.",
     "archivo": ""
   },
   {
@@ -132,7 +132,7 @@
     "criterio": "Licencias y avisos por código, medios y modelos, originales privados excluidos",
     "estado": "pendiente",
     "prueba": "",
-    "resultado": "",
+    "resultado": "Avisos y activos documentados. Falta cerrar revisión de licencias de dependencias transitivas, en particular Android.",
     "archivo": ""
   },
   {
@@ -140,55 +140,55 @@
     "criterio": "Paquete final, guía de uso, pruebas reproducibles, copia y protocolo de mantenimiento",
     "estado": "pendiente",
     "prueba": "",
-    "resultado": "",
+    "resultado": "Paquetes candidatos y prueba limpia disponibles. Falta aceptación de la versión completa y firma de distribución.",
     "archivo": ""
   },
   {
     "id": "A19",
     "criterio": "Perfil independiente sin proveedor con evaluación, borrador y edición local",
-    "estado": "pendiente",
-    "prueba": "",
-    "resultado": "",
-    "archivo": ""
+    "estado": "verificado",
+    "prueba": "node frontend/tests/weekly.mjs y desde frontend node tests/journey.mjs",
+    "resultado": "Perfil de ejemplo, evaluación voluntaria, plantilla de 25 min y edición local sin proveedor en Edge.",
+    "archivo": "docs/PRUEBAS.md"
   },
   {
     "id": "A20",
     "criterio": "Profesional crea dos expedientes separados y entrega solo los campos autorizados",
-    "estado": "pendiente",
-    "prueba": "",
-    "resultado": "",
-    "archivo": ""
+    "estado": "verificado",
+    "prueba": "node frontend/tests/flows.mjs",
+    "resultado": "Dos expedientes distintos. Nota interna ausente de la vista previa y del plan firmado. Informe visible solo en la ficha elegida.",
+    "archivo": "docs/PRUEBAS.md"
   },
   {
     "id": "A21",
     "criterio": "Firma profesional comprobada por huella independiente, confidencialidad y revisión inmutable",
-    "estado": "pendiente",
-    "prueba": "",
-    "resultado": "",
-    "archivo": ""
+    "estado": "verificado",
+    "prueba": "node frontend/tests/flows.mjs y node --test frontend/tests/exchange.test.mjs",
+    "resultado": "Confirmación independiente de huellas sintéticas. Firma ECDSA y AES-GCM. Dosis alterada y cifrada de nuevo rechazada. Registro separado del plan.",
+    "archivo": "docs/formatos/archivo.md"
   },
   {
     "id": "A22",
     "criterio": "Paciente puede pausar, omitir y reportar sin modificar la prescripción",
-    "estado": "pendiente",
-    "prueba": "",
-    "resultado": "",
-    "archivo": ""
+    "estado": "verificado",
+    "prueba": "node frontend/tests/flows.mjs",
+    "resultado": "Paciente en contexto sin red pausó, reanudó, omitió una serie y registró molestia. Retorno sin cambio de prescripción.",
+    "archivo": "docs/PRUEBAS.md"
   },
   {
     "id": "A23",
     "criterio": "Informe privado importado por el emisor correcto sin reasignación ni cambios automáticos",
-    "estado": "pendiente",
-    "prueba": "",
-    "resultado": "",
-    "archivo": ""
+    "estado": "verificado",
+    "prueba": "node frontend/tests/flows.mjs y node --test frontend/tests/roles.test.mjs",
+    "resultado": "El emisor comprobó el informe ligado a su revisión, rechazó la ficha ajena y conservó un registro tras doble importación.",
+    "archivo": "docs/PRUEBAS.md"
   },
   {
     "id": "A24",
     "criterio": "APK Android propio instalado, actualización preservando datos y firma de distribución verificada",
     "estado": "pendiente",
     "prueba": "",
-    "resultado": "",
+    "resultado": "Debug firmada y release sin firma. Faltan instalación, actualización y firma de distribución del titular.",
     "archivo": ""
   },
   {
@@ -196,7 +196,7 @@
     "criterio": "Revisión de pertinencia en fisioterapia, kinesiología y medicina deportiva con referencias verificables",
     "estado": "pendiente",
     "prueba": "",
-    "resultado": "",
+    "resultado": "Seis resúmenes comprobados y alcance indicado. Falta revisión profesional de pertinencia y de los movimientos.",
     "archivo": ""
   },
   {
@@ -204,47 +204,47 @@
     "criterio": "Manuales por rol, documentación de cada cambio, pruebas de comprensión y límites de revisión clínica",
     "estado": "pendiente",
     "prueba": "",
-    "resultado": "",
+    "resultado": "Manuales disponibles. Falta observación de comprensión con personas.",
     "archivo": ""
   },
   {
     "id": "A27",
     "criterio": "Primera apertura con base de conocimiento real, sin libros personales ni CLI de desarrollo",
-    "estado": "pendiente",
-    "prueba": "",
-    "resultado": "",
-    "archivo": ""
+    "estado": "verificado",
+    "prueba": "py -3 -B tools/test_install.py y node frontend/tests/weekly.mjs",
+    "resultado": "Arranque sin libros o editores. Seis fichas públicas originales, búsqueda por tema y resolución de PMID.",
+    "archivo": "docs/PRUEBAS.md"
   },
   {
     "id": "A28",
     "criterio": "Coach con modelo local intercambiable, conexión y reinicio comprobados",
-    "estado": "pendiente",
-    "prueba": "",
-    "resultado": "",
-    "archivo": ""
+    "estado": "verificado",
+    "prueba": "py -3 -B tools/test_model.py",
+    "resultado": "Qwen real por llama.cpp en CPU. Catálogo, respuesta JSON, configuración de modelo persistente al recargar y desconexión sin perder plan. Un modelo real ensayado.",
+    "archivo": "docs/PRUEBAS.md"
   },
   {
     "id": "A29",
     "criterio": "Coach con proveedor compatible autorizado desde la app y sin exponer claves",
     "estado": "pendiente",
     "prueba": "",
-    "resultado": "",
+    "resultado": "Proveedor compatible confirmado. Pendiente clave nueva introducida localmente y prueba de inferencia autorizada.",
     "archivo": ""
   },
   {
     "id": "A30",
     "criterio": "Indexación incremental, citas verificables, retirada de documentos y aislamiento de fuentes",
-    "estado": "pendiente",
-    "prueba": "",
-    "resultado": "",
-    "archivo": ""
+    "estado": "verificado",
+    "prueba": "py -3.12 -B tools/library_benchmark.py y test_library.py",
+    "resultado": "Cambios y retirada comprobados, cita abierta por página y separación del índice privado del cliente y de fuentes públicas.",
+    "archivo": "docs/BIBLIOTECA.md"
   },
   {
     "id": "A31",
     "criterio": "Respuesta convertida en tarjetas con validación de rol y sesión conservada sin IA",
-    "estado": "pendiente",
-    "prueba": "",
-    "resultado": "",
-    "archivo": ""
+    "estado": "verificado",
+    "prueba": "py -3 -B tools/test_model.py y node --test frontend/tests/session.test.mjs",
+    "resultado": "Inferencia real validada y convertida en tarjetas. Guarda y arranca sin modelo. Petición de paciente para modificar plan rechazada.",
+    "archivo": "docs/PRUEBAS.md"
   }
 ]
