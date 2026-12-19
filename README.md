@@ -1,22 +1,20 @@
-# OpenCoach · Kit de entrega v5
-Fuerza, movilidad y seguimiento en una aplicación abierta. Este directorio contiene planificación, agentes, procedimientos y herramientas de verificación. La aplicación aún debe construirse. El contenido es genérico. No tiene claves, libros, enlaces privados ni perfiles.
+# OpenCoach 0.1.0 · edición de prueba
+Aplicación local en español de fuerza, movilidad y seguimiento, sin cuentas. Derivada de openGym. Usa datos ficticios. No está validada para uso clínico. La entrega sigue abierta y los resultados están en [el registro de pruebas](docs/PRUEBAS.md).
 
-Lee docs/BASE.md para conocer las licencias, la skill de Robert C. Martin y los límites de publicación.
+## Empezar en Windows
 
-## Arranque en Windows
-1. Extrae la carpeta completa en una ruta local corta y fuera de carpetas públicas. Conserva los directorios con punto inicial. Abre OpenCoach en Codex con tu cuenta actual. Si ya tienes otro proyecto, usa una carpeta nueva para evitar sobreescribirlo.
-2. Copia INICIO.txt en Codex. Consulta PASO_A_PASO.md.
-3. Si se interrumpe el trabajo, vuelve a abrir la misma carpeta con Codex y usa RETOMAR.md. Tras la aceptación, OpenCode podrá usar MANTENIMIENTO.md. Si tu versión no descubre agentes personalizados, los procedimientos se pueden leer como Markdown.
-4. Lee primero docs/INVESTIGACION.md y después docs/FUENTES.md para entender qué se puede reutilizar. La versión derivada de openGym conservará su AGPL v3. La skill original ub-mode se incluye bajo MIT. El código de openGym todavía debe incorporarse. No publiques el kit antes de revisar permisos y licencias.
-5. Herramientas opcionales de solo lectura con Python 3.11 o superior. Ejecuta desde esta carpeta. La comprobación de catálogos requiere una dirección configurada por ti. El inventario no consulta Internet.
+Extrae **OpenCoach-Windows.zip** completo. Con Python 3.11 o superior y el iniciador py, haz doble clic en **OpenCoach.cmd**. También puedes ejecutar `py -3 -B tools/launcher.py`. Abre http://127.0.0.1:47835/ en el navegador habitual y sirve únicamente el cliente y su archivo fuente. Mantén abierta la ventana del iniciador mientras lo uses. Para detenerlo pulsa Ctrl+C. Si ya está abierto, entra por esa misma dirección. No necesitas Node, Codex, OpenCode, un proveedor ni libros para entrenar.
 
-    py -3 -m unittest discover -s tests
-    py -3 tools/entrega.py  # código de salida 1 mientras falten comprobaciones
-    py -3 tools/inventario.py "D:\Biblioteca" > inventario.local.json
-    py -3 tools/modelos.py
+Elige [entrenamiento personal](docs/usuarios/independiente.md), [profesional](docs/usuarios/profesional.md) o [paciente](docs/usuarios/paciente.md). La opción de ejemplo es pública en ese navegador. Para otros perfiles crea un alias y frase locales. Sin recuperación de frase. Antes de cambiar de equipo o desinstalar sigue [soporte y copias](docs/soporte.md).
 
-El informe cuenta archivos y bytes, calcula SHA-256 y agrupa posibles duplicados idénticos. No identifica escaneos. Para evitar descargas involuntarias usa únicamente una carpeta ya descargada. Puede tardar. No incluyas ese informe en Git. Configura FREELLM_BASE_URL (terminada en /v1) y FREELLM_API_KEY por medios privados en la sesión. No escribas claves en archivos de proyecto o capturas.
+## Móvil
 
-V5 · Lee docs/PRODUCTO.md primero. Producto sin cuentas ni servidor de intercambio, solo archivos privados. No hay sincronización clínica automática. Consulta docs/ANDROID_Y_WEB.md y docs/DOCUMENTACION.md.
+En un origen HTTPS autorizado, sirve el contenido de OpenCoach-web.zip sin cambiar rutas ni retirar fuentes.zip. No se ha publicado ningún sitio. En Safari del iPhone abre esa dirección, pulsa Compartir → Añadir a pantalla de inicio y entra desde el icono. En Android usa Instalar aplicación en Chrome o consulta [APK](docs/APK.md). El puerto local de Windows no es una URL del teléfono. Prepara cada dispositivo por separado, abre los recursos y comprueba el funcionamiento en modo avión antes de salir.
 
-Lee docs/COACH.md y fuentes/iniciales.json. El Coach integrado con modelo intercambiable y conocimiento público inicial es obligatorio en la entrega. Su uso es opcional. La biblioteca privada se importa aparte.
+## Complementos de PC
+- [Coach y proveedores](docs/soporte.md). Sin modelo hay plantillas y fichas locales. Para Qwen opcional descarga los componentes con `py -3 -B tools/local_model.py --preparar` una sola vez y abre Modelo.cmd. Necesitas unos 520 MB de descarga y espacio para el motor.
+- [Biblioteca](docs/BIBLIOTECA.md). Instala dependencias locales con Python 3.12 x64 mediante `py -3.12 -I -B tools/library_setup.py`. Abre Biblioteca.cmd y selecciona tus documentos solo desde la interfaz.
+- [Ciencia](docs/CIENCIA.md). Abre Ciencia.cmd con Python 3.12 y Tk. Consulta general bajo demanda. Las dos herramientas de escritorio son independientes del historial del gimnasio.
+
+## Código y pruebas
+Desde fuentes.zip, con Node 26 y npm 11 se probó `npm.cmd --prefix frontend ci --ignore-scripts --no-audit --no-fund`, `npm.cmd --prefix frontend run build` y `py -3 -B tools/launcher.py`. Los perfiles de desarrollo y el kit se incluyen solo como fuentes. Para desarrollo consulta docs/PRODUCTO.md, docs/ARQUITECTURA.md, docs/PRUEBAS.md, CONTRIBUTING.md y ESTADO.md. Consulta LICENSE, NOTICE.md y THIRD_PARTY_NOTICES. Conserva el código correspondiente y los avisos en toda distribución autorizada. No publicar directamente el historial local.

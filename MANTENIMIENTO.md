@@ -7,4 +7,6 @@ V5 · Lee docs/PRODUCTO.md primero. Producto sin cuentas ni servidor de intercam
 
 Lee docs/COACH.md y fuentes/iniciales.json. El Coach integrado con modelo intercambiable y conocimiento público inicial es obligatorio en la entrega. Su uso es opcional. La biblioteca privada se importa aparte.
 
+Para abrir la terminal de mantenimiento en Windows usa OpenCode-FreeLLMAPI.cmd desde la raíz de las fuentes. OpenCode 2.2.5 instalado mediante npm. El iniciador usa un perfil de configuración aislado en LocalAppData, consulta el catálogo de FreeLLMAPI en 127.0.0.1 puerto 3001 y solicita una clave nueva oculta para la sesión. Elige únicamente un modelo autorizado que admita herramientas. Se guarda la selección sin credencial. No introduzcas claves en instrucciones o comandos. No uses la configuración personal heredada sin revisarla. La prueba py -3 -B tools/opencode_local.py --test comprueba que la CLI reconoce un proveedor y modelo sintéticos sin inferencia real. El perfil de mantenimiento es independiente del Coach de la aplicación.
+
 V6 vigente. Leer OpenCoach_Inicio_v6.txt si existe localmente y seguir docs/PRUEBAS_MEMORIA.md, docs/DECISIONES.md y ESTADO.md incluso sin el archivo privado.

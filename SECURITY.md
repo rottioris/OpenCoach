@@ -1,0 +1,7 @@
+# Privacidad y seguridad
+
+Versión de prueba. No introducir datos clínicos reales hasta revisión de privacidad, seguridad, licencias y regulación local. Comunicar defectos al responsable por un canal privado acordado. No incluir claves, enlaces privados, pacientes, registros completos o capturas identificables. Para reproducir basta indicar versión, plataforma, pasos ficticios y resultado.
+
+El bloqueo del perfil protege el contenido guardado. El alias y rol del selector siguen visibles. El ejemplo no tiene bloqueo. El almacenamiento del navegador puede ser expulsado. Los archivos entregados no se revocan a distancia. Los índices de PC no tienen cifrado propio. Proteger cuenta y disco. La cámara requiere acción y procesa una toma local. El usuario confirma visibilidad y orientación. No hay detección automática de errores anatómicos. No se garantiza seguridad frente al control local del sistema, navegador comprometido, dependencias maliciosas o sustitución del sitio.
+
+No se habilitan analítica ni cargas automáticas. Un servicio de inferencia puede recibir la propuesta pública mostrada cuando el usuario lo elige. No poner información sensible en alias, identificadores de modelo, URL o temas bibliográficos. Las credenciales temporales dejan de estar disponibles al abandonar la configuración. El servidor de pruebas se limita a bucle local. Proteger la distribución con HTTPS y conservar su código correspondiente.

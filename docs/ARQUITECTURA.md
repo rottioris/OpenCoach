@@ -1,0 +1,11 @@
+# Arquitectura 0.1
+
+El navegador usa el cliente React y el proyecto Gradle de openGym modificados. El sitio estático y el APK contienen el mismo build. Sin cuentas, telemetría, endpoints clínicos ni sincronización. El iniciador Python solo sirve rutas conocidas en bucle local. La PWA almacena los activos por versión. En una actualización el worker espera a que se cierren las ventanas anteriores. La caché se verifica con SHA-256. Las ilustraciones de dos posiciones se incluyen en el módulo de interfaz. El clip de pruebas es sintético y no se distribuye.
+
+- **Sesión**. Se mantienen session-merge.js, workout-model.js, supersetFlow.js y superset-meta.js. session-start.js usa siempre los valores de la revisión, sin progresión implícita. Workout.jsx y RestTimer.jsx separan observaciones y tiempos del objetivo. El mapa usa body-paths.js.
+- **Persistencia**. media-store-idb.js adaptado usa una base propia. vault.js guarda una instantánea por perfil con control de revisión y Web Locks cuando está disponible. Los perfiles protegidos usan Web Crypto, AES-GCM y PBKDF2 SHA-256 con 600.000 iteraciones. El ejemplo queda abierto y sin cifrar. Esquema 1, formatos en formatos/archivo.md. Los expedientes se separan dentro del perfil profesional. Los respaldos no reactivan autoridad.
+- **Coach**. Se descartó el sondeo de coach-api.js por requerir backend y cuentas. Se adaptó api/coach/core/adapters/openai.js para catálogo e inferencia. El texto libre personal se queda local. plan.js valida, roles.js distingue sugerencia, plan firmado e informe. evidence.js resuelve referencias públicas. La biblioteca privada y Ciencia funcionan en procesos de escritorio separados. No hay recuperación privada dentro del chat.
+- **Android**. Capacitor 8.5.3 sirve assets locales. Se conserva la lógica de barras e insets y se usa Storage Access Framework para guardar. Ver APK.md.
+- **Desarrollo**. AgentMemory comparte únicamente resúmenes técnicos. No recibe estado de la app. Las herramientas se reinstalan desde los lockfiles. El proveedor y el índice son opcionales.
+
+Glosario. Una plantilla es una lista reutilizable sin historial. Un borrador se puede editar. Una revisión es el conjunto firmado y aceptado. Una observación registra lo efectuado. Un informe transmite solo una selección de observaciones.
