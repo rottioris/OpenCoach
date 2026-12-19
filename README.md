@@ -1,20 +1,97 @@
 # OpenCoach 0.1.0 · edición de prueba
-Aplicación local en español de fuerza, movilidad y seguimiento, sin cuentas. Derivada de openGym. Usa datos ficticios. No está validada para uso clínico. La entrega sigue abierta y los resultados están en [el registro de pruebas](docs/PRUEBAS.md).
+
+## ⚠️ Advertencia importante
+
+**OpenCoach no es un dispositivo médico, no está validado para uso clínico y no sustituye la opinión, el diagnóstico ni la prescripción de un profesional de la salud (fisioterapeuta, médico del deporte, entrenador u otro especialista).**
+
+Es una aplicación de código abierto, educativa y de registro personal. No verifica dosis, no autoriza retorno deportivo, no ofrece vigilancia en tiempo real y no puede invalidar ni reemplazar el juicio de un profesional. Cualquier decisión sobre entrenamiento, lesión o tratamiento debe ser revisada por un profesional cualificado.
+
+---
+
+## ¿Qué es OpenCoach?
+
+OpenCoach es una aplicación local de fuerza, movilidad y seguimiento, **sin cuentas de usuario, sin servidor de intercambio y sin sincronización automática**. Todos los datos quedan en el dispositivo de la persona que la usa.
+
+Está **derivada de openGym** (commit `b6cfe2b`, licencia AGPL v3 de RobbertSC/openGym) y reutiliza componentes de otros proyectos de código abierto. Es un proyecto independiente sin respaldo oficial de ninguno de sus orígenes.
+
+### Tres experiencias sin cuentas
+
+- **Entreno por mi cuenta:** crea planes personales, registra series, esfuerzo, molestias y consulta una biblioteca pública de referencia.
+- **Trabajo con pacientes:** el profesional crea expedientes locales separados por alias, diseña planes, firma y exporta solo los campos autorizados.
+- **Recibí un plan:** el paciente importa un archivo cifrado y firmado, verifica el emisor, registra lo realmente hecho y devuelve un informe sin modificar la prescripción.
+
+### IA opcional y sin red obligatoria
+
+La inteligencia artificial es opcional. Se puede usar con un modelo local, un proveedor compatible o desactivarse por completo. El producto funciona sin conexión a internet y sin servidor clínico.
+
+---
+
+## Qué NO es OpenCoach
+
+- No es un producto clínico validado ni una historia clínica autorizada.
+- No valida ni invalida opiniones profesionales.
+- No tiene verificación médica, regulatoria ni de seguridad para uso diagnóstico.
+- No recomienda automáticamente continuar ante dolor o molestia.
+- No envía datos a analíticas, proveedores ni repositorios remotos.
+- No certifica títulos profesionales ni cualificaciones del titular.
+
+---
 
 ## Empezar en Windows
 
-Extrae **OpenCoach-Windows.zip** completo. Con Python 3.11 o superior y el iniciador py, haz doble clic en **OpenCoach.cmd**. También puedes ejecutar `py -3 -B tools/launcher.py`. Abre http://127.0.0.1:47835/ en el navegador habitual y sirve únicamente el cliente y su archivo fuente. Mantén abierta la ventana del iniciador mientras lo uses. Para detenerlo pulsa Ctrl+C. Si ya está abierto, entra por esa misma dirección. No necesitas Node, Codex, OpenCode, un proveedor ni libros para entrenar.
+Extrae **OpenCoach-Windows.zip** completo. Con Python 3.11 o superior, ejecuta:
 
-Elige [entrenamiento personal](docs/usuarios/independiente.md), [profesional](docs/usuarios/profesional.md) o [paciente](docs/usuarios/paciente.md). La opción de ejemplo es pública en ese navegador. Para otros perfiles crea un alias y frase locales. Sin recuperación de frase. Antes de cambiar de equipo o desinstalar sigue [soporte y copias](docs/soporte.md).
+```powershell
+py -3 -B tools\launcher.py
+```
+
+Abre http://127.0.0.1:47835/ en el navegador. Mantén abierta la ventana del iniciador mientras lo uses. Para detenerlo, pulsa Ctrl+C.
+
+No necesitas Node, Codex, OpenCode, un proveedor ni libros para entrenar.
+
+Elige **entrenamiento personal**, **profesional** o **paciente**. La opción de ejemplo es pública en ese navegador. Para otros perfiles crea un alias y frase locales. Sin recuperación de frase: si la pierdes, no se puede recuperar el perfil.
+
+---
 
 ## Móvil
 
-En un origen HTTPS autorizado, sirve el contenido de OpenCoach-web.zip sin cambiar rutas ni retirar fuentes.zip. No se ha publicado ningún sitio. En Safari del iPhone abre esa dirección, pulsa Compartir → Añadir a pantalla de inicio y entra desde el icono. En Android usa Instalar aplicación en Chrome o consulta [APK](docs/APK.md). El puerto local de Windows no es una URL del teléfono. Prepara cada dispositivo por separado, abre los recursos y comprueba el funcionamiento en modo avión antes de salir.
+- **iPhone:** sirve el contenido desde un origen HTTPS autorizado, abre en Safari y pulsa Compartir → Añadir a pantalla de inicio.
+- **Android:** instala la aplicación desde Chrome o consulta la [guía APK](docs/APK.md).
+- El puerto local de Windows no es una URL del teléfono. Prepara cada dispositivo por separado y comprueba el funcionamiento en modo avión antes de salir.
 
-## Complementos de PC
-- [Coach y proveedores](docs/soporte.md). Sin modelo hay plantillas y fichas locales. Para Qwen opcional descarga los componentes con `py -3 -B tools/local_model.py --preparar` una sola vez y abre Modelo.cmd. Necesitas unos 520 MB de descarga y espacio para el motor.
-- [Biblioteca](docs/BIBLIOTECA.md). Instala dependencias locales con Python 3.12 x64 mediante `py -3.12 -I -B tools/library_setup.py`. Abre Biblioteca.cmd y selecciona tus documentos solo desde la interfaz.
-- [Ciencia](docs/CIENCIA.md). Abre Ciencia.cmd con Python 3.12 y Tk. Consulta general bajo demanda. Las dos herramientas de escritorio son independientes del historial del gimnasio.
+---
 
 ## Código y pruebas
-Desde fuentes.zip, con Node 26 y npm 11 se probó `npm.cmd --prefix frontend ci --ignore-scripts --no-audit --no-fund`, `npm.cmd --prefix frontend run build` y `py -3 -B tools/launcher.py`. Los perfiles de desarrollo y el kit se incluyen solo como fuentes. Para desarrollo consulta docs/PRODUCTO.md, docs/ARQUITECTURA.md, docs/PRUEBAS.md, CONTRIBUTING.md y ESTADO.md. Consulta LICENSE, NOTICE.md y THIRD_PARTY_NOTICES. Conserva el código correspondiente y los avisos en toda distribución autorizada. No publicar directamente el historial local.
+
+Desde la raíz del repositorio:
+
+```powershell
+py -3 -B -m unittest discover -s tests -v
+npm.cmd --prefix frontend test
+npm.cmd --prefix frontend run build
+py -3 -B tools/entrega.py
+```
+
+Los perfiles de desarrollo y el kit se incluyen solo como fuentes. Para desarrollo consulta `docs/PRODUCTO.md`, `docs/COACH.md`, `docs/PRUEBAS.md`, `CONTRIBUTING.md` y `ESTADO.md`.
+
+---
+
+## Estado del proyecto
+
+Versión **0.1.0 candidata**. Algunos criterios de aceptación están verificados y otros pendiente de dispositivos reales, firma del titular, revisión clínica y pruebas con personas. Consulta `ACEPTACION.json` y `ESTADO.md` para el detalle.
+
+No publicar directamente el historial local. No exponer el corpus de usuarios ni datos de prueba personales.
+
+---
+
+## Licencia
+
+**AGPL v3** (derivado de openGuy). Conserva `LICENSE`, `NOTICE.md` y `THIRD_PARTY_NOTICES` en toda distribución autorizada. El código fuente correspondiente está disponible en el repositorio y se puede descargar desde la aplicación como `fuentes.zip`.
+
+No presentes OpenCoach como producto oficial de openGym ni de ninguno de sus proyectos de origen.
+
+---
+
+## Soporte y recuperación
+
+Consulta `docs/soporte.md` para errores, recuperación sin pérdida y límites de copias o claves extraviadas. Antes de desinstalar, verifica que tienes una copia cifrada en otra instalación.
